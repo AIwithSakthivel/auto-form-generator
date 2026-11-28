@@ -88,6 +88,17 @@ RESPONSE_SCHEMA = {
 }
 
 
+CREDIT_EXHAUSTED = "credit_exhausted"
+
+
+def is_credit_exhausted(e: anthropic.APIStatusError) -> bool:
+    """Anthropic refuses for lack of credit either as HTTP 402 billing_error or a 400 'credit balance is too low'."""
+    if e.status_code == 402 or getattr(e, "type", None) == "billing_error":
+        return True
+    msg = (getattr(e, "message", "") or "").lower()
+    return "credit balance" in msg or "purchase credits" in msg
+
+
 def make_client() -> anthropic.Anthropic:
     # Organisation-wide API keys (not scoped to one workspace) must name the workspace on every request.
     import os
@@ -119,10 +130,14 @@ def extract_page(client: anthropic.Anthropic, page: Page, model: str = MODEL) ->
     except anthropic.AuthenticationError as e:
         raise RuntimeError("Anthropic API authentication failed - check ANTHROPIC_API_KEY") from e
     except anthropic.BadRequestError as e:
+        if is_credit_exhausted(e):
+            return {"result": None, "request": meta, "error": f"credit exhausted: {e.message}", "error_code": CREDIT_EXHAUSTED}
         return {"result": None, "request": meta, "error": f"bad request: {e.message}"}
     except anthropic.RateLimitError as e:
         return {"result": None, "request": meta, "error": f"rate limited after retries: {e.message}"}
     except anthropic.APIStatusError as e:
+        if is_credit_exhausted(e):
+            return {"result": None, "request": meta, "error": f"credit exhausted: {e.message}", "error_code": CREDIT_EXHAUSTED}
         return {"result": None, "request": meta, "error": f"API error {e.status_code}: {e.message}"}
     except anthropic.APIConnectionError as e:
         return {"result": None, "request": meta, "error": f"connection error: {e}"}

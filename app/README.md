@@ -20,6 +20,11 @@ Locally they live in a `.env` file in the project root (never committed). On Rai
 | `LOGS_DIR` | on Railway | folder on a mounted volume for logs and filled PDFs (e.g. `/data`) |
 | `GOOGLE_CLIENT_ID`, `ALLOWED_EMAILS` | no | Google sign-in - parked for later; leave empty |
 | `KVP_FIXTURE` | local only | replay a stored extraction instead of calling Claude (ignored on Railway) |
+| `SIMULATE_CREDIT_EXHAUSTED` | local only | `1` = every claim behaves as if the Claude credit has run out, to preview that screen (ignored on Railway) |
+
+When Anthropic refuses a page for lack of credit (HTTP 402 or "credit balance is too low"), the claim stops - no
+partial form is produced - and the user sees the client's `app.messages.credit_exhausted` text from the ontology with
+a **Try again** button that re-sends the same claim.
 
 ## Run on this PC
 

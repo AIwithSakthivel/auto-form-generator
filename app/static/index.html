@@ -290,7 +290,10 @@
       <li data-s="filling"><span class="dot"></span>Filling the claim form</li>
     </ul>
     <div class="banner err" id="progErr"></div>
-    <div class="actions" id="progActions" style="display:none"><button class="btn ghost" id="retryBtn" type="button" style="flex:1">Back to details</button></div>
+    <div class="actions" id="progActions" style="display:none">
+      <button class="btn ghost" id="retryBtn" type="button">Back to details</button>
+      <button class="btn primary" id="tryAgainBtn" type="button" style="display:none">Try again</button>
+    </div>
   </section>
 
   <!-- review -->
@@ -510,23 +513,33 @@
   $("#estimate").addEventListener("input", amtMsg);
 
   // ---------- submit + progress
-  $("#submitBtn").addEventListener("click", async () => {
-    if (!validate()) return;
-    banner("#detailsErr", "");
+  // Builds the claim from what is on screen (file + details stay in memory, so "Try again" re-sends the same claim).
+  async function submitClaim(errorBox) {
     const fd = new FormData();
     fd.append("file", S.file);
     fd.append("branch", S.branch.id); fd.append("insurer", S.insurer.id);
     fd.append("claim_mode", S.mode); fd.append("accident_date", $("#date").value); fd.append("accident_time", $("#time").value);
     fd.append("accident_place", $("#place").value.trim()); fd.append("accident_type", S.type);
     fd.append("estimate_amount", $("#estimate").value.replace(/,/g, "").trim());
-    $("#submitBtn").disabled = true;
     try {
       const d = await api("/api/claims", { method: "POST", body: fd });
-      S.job = d.job_id; startProgress();
+      S.job = d.job_id; startProgress(); return true;
     } catch (e) {
-      banner("#detailsErr", e.message); buzz(); validate();
+      banner(errorBox, e.message); buzz();
       if (e.status === 401) { setUser(null); show("signin"); }
+      return false;
     }
+  }
+  $("#submitBtn").addEventListener("click", async () => {
+    if (!validate()) return;
+    banner("#detailsErr", "");
+    $("#submitBtn").disabled = true;
+    if (!(await submitClaim("#detailsErr"))) validate();
+  });
+  $("#tryAgainBtn").addEventListener("click", async () => {
+    $("#tryAgainBtn").disabled = true;
+    await submitClaim("#progErr");
+    $("#tryAgainBtn").disabled = false;
   });
   function stageUI(stage) {
     const order = ["extracting", "mapping", "filling"];
@@ -534,7 +547,8 @@
     $$("#stages li").forEach((li, i) => li.className = i < idx ? "done" : i === idx ? "now" : "");
   }
   function startProgress() {
-    banner("#progErr", ""); $("#progActions").style.display = "none"; stageUI("extracting"); show("progress");
+    banner("#progErr", ""); $("#progActions").style.display = "none"; $("#tryAgainBtn").style.display = "none";
+    stageUI("extracting"); show("progress");
     clearInterval(S.poll);
     S.poll = setInterval(async () => {
       try {
@@ -542,7 +556,12 @@
         stageUI(j.stage);
         if (j.stage === "review") { clearInterval(S.poll); renderReview(j); show("review"); }
         else if (j.stage === "ready") { clearInterval(S.poll); done(j); }
-        else if (j.stage === "error") { clearInterval(S.poll); banner("#progErr", j.message); $("#progActions").style.display = "flex"; buzz(); }
+        else if (j.stage === "error") {
+          clearInterval(S.poll); banner("#progErr", j.message); $("#progActions").style.display = "flex";
+          $("#tryAgainBtn").style.display = j.error_code === "credit_exhausted" ? "flex" : "none";
+          $$("#stages li").forEach(li => li.className = "");
+          buzz();
+        }
       } catch (e) { clearInterval(S.poll); banner("#progErr", e.message); $("#progActions").style.display = "flex"; buzz(); }
     }, 1500);
   }

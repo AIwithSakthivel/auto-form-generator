@@ -57,8 +57,10 @@ def _rel(p: Path) -> str:
     return str(p.resolve().relative_to(REPO)).replace("\\", "/")
 
 
-def build_page_record(number: int, result: dict | None, request: dict | None, error: str | None) -> dict:
+def build_page_record(number: int, result: dict | None, request: dict | None, error: str | None,
+                      error_code: str | None = None) -> dict:
     rec = {"page": number, "doc_type": None, "side": None, "page_quality": None, "request": request, "error": error,
+           "error_code": error_code,
            "kvps": [], "unlisted": []}
     if not result:
         return rec
@@ -169,7 +171,7 @@ def extract_upload(pdf_bytes: bytes, file_name: str, ont: dict, fixture: Path | 
         source = {"source": "claude_vision", "model": model, "model_decided_by": ont["extraction"]["model_decided_by"],
                   "effort": EFFORT, "fallbacks": "default", "structured_output": "output_config.format json_schema"}
 
-    pages = [build_page_record(p.number, r["result"], r["request"], r["error"])
+    pages = [build_page_record(p.number, r["result"], r["request"], r["error"], r.get("error_code"))
              for p, r in zip(upload.pages, raw_results)]
     facts = reconcile(pages, ont["source_precedence"]["facts"])
     usage = [p["request"]["usage"] for p in pages if p.get("request") and p["request"].get("usage")]
@@ -184,7 +186,8 @@ def extract_upload(pdf_bytes: bytes, file_name: str, ont: dict, fixture: Path | 
                        "seconds": round(time.monotonic() - t0, 1),
                        "tokens": {"input": sum(u["input_tokens"] for u in usage),
                                   "output": sum(u["output_tokens"] for u in usage)} if usage else None,
-                       "page_errors": [{"page": p["page"], "error": p["error"]} for p in pages if p["error"]]},
+                       "page_errors": [{"page": p["page"], "error": p["error"], "code": p.get("error_code")}
+                                       for p in pages if p["error"]]},
         "source_precedence": {"from": ont["_path"], "policy": ont["source_precedence"]["policy"]},
         "documents": _documents(pages),
         "pages": pages,

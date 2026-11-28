@@ -54,7 +54,12 @@ LOGIN_PASSWORD = os.environ.get("LOGIN_PASSWORD", "").strip()
 PASSWORD_LOGIN = bool(LOGIN_USERNAME and LOGIN_PASSWORD)
 LOCKOUT_FAILS, LOCKOUT_S = 5, 15 * 60
 FIXTURE = os.environ.get("KVP_FIXTURE") if not ON_RAILWAY else None      # dev only: replay a stored extraction
+SIMULATE_CREDIT_EXHAUSTED = os.environ.get("SIMULATE_CREDIT_EXHAUSTED") == "1" and not ON_RAILWAY
 MAX_UPLOAD_MB = 30
+
+
+class CreditExhausted(Exception):
+    """Anthropic refused to read a page because the API credit has run out."""
 JOB_TTL_S = 3 * 3600
 
 SESSION_SECRET = os.environ.get("SESSION_SECRET")
@@ -240,8 +245,12 @@ def _run_job(job_id: str, pdf: bytes, file_name: str, intake: dict, user: dict):
         ont = onto.load()
         _set_job(job_id, stage="extracting", message="Claude is reading the documents")
         fixture = Path(FIXTURE) if FIXTURE else None
+        if SIMULATE_CREDIT_EXHAUSTED:          # local testing of the out-of-credit screen; never on Railway
+            raise CreditExhausted()
         out_dir, kvp_log = extract_upload(pdf, file_name, ont, fixture)
         errs = kvp_log["extraction"]["page_errors"]
+        if any(e.get("code") == "credit_exhausted" for e in errs):
+            raise CreditExhausted()            # stop: never fill a form from a half-read document set
         if errs and len(errs) == kvp_log["upload"]["page_count"]:
             raise RuntimeError("Could not read any page: " + errs[0]["error"])
         _set_job(job_id, stage="mapping", message=f"Applying {ont['entities']['business']['name']} rules",
@@ -256,6 +265,11 @@ def _run_job(job_id: str, pdf: bytes, file_name: str, intake: dict, user: dict):
             _set_job(job_id, stage="review", message="Please check these details", review=review)
             return
         _finish(job_id, ont, mapped, None, user)
+    except CreditExhausted:
+        msg = (onto.load().get("app", {}).get("messages", {}).get("credit_exhausted")
+               or "Claude API credit has run out, so documents can't be read right now. Please recharge, then tap Try again.")
+        print(f"[claim {job_id}] Claude API credit exhausted - claim stopped, user told to recharge")
+        _set_job(job_id, stage="error", error_code="credit_exhausted", message=msg)
     except Exception as e:  # surfaced to the UI; full trace kept server-side
         traceback.print_exc()
         _set_job(job_id, stage="error", message=str(e) or e.__class__.__name__)
@@ -321,7 +335,7 @@ def _job(request: Request, job_id: str) -> dict:
 @app.get("/api/claims/{job_id}")
 async def claim_status(request: Request, job_id: str):
     j = _job(request, job_id)
-    return {k: j.get(k) for k in ("stage", "message", "review", "file_name", "warnings")}
+    return {k: j.get(k) for k in ("stage", "message", "review", "file_name", "warnings", "error_code")}
 
 
 @app.post("/api/claims/{job_id}/finalize")

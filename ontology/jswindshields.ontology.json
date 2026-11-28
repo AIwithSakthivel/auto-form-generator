@@ -7,87 +7,267 @@
     "sha256": "7309035d886a1b7671d3ac0dca97a975f0f34a1086c85fce50f0f4a40f062df8",
     "note": "The resolver refuses to run if the instruction file changes and this ontology was not re-derived from it."
   },
-
   "entities": {
     "business": {
-      "name": "JS Windshields", "type": "Auto Glass Retail - Supply & Installation", "website": "jswindshields.com",
-      "gstin": "33BVOPR2356C1ZK", "primary_email": "jswindshields21@gmail.com",
-      "branch_emails": ["jsdpi@jswindshields.com", "jstvm@jswindshields.com"], "ref": "S1"
+      "name": "JS Windshields",
+      "type": "Auto Glass Retail - Supply & Installation",
+      "website": "jswindshields.com",
+      "gstin": "33BVOPR2356C1ZK",
+      "primary_email": "jswindshields21@gmail.com",
+      "branch_emails": [
+        "jsdpi@jswindshields.com",
+        "jstvm@jswindshields.com"
+      ],
+      "ref": "S1"
     },
     "team": [
-      { "name": "Rupak Kumar", "role": "Proprietor (primary user)" },
-      { "name": "Karthi", "role": "Manager" },
-      { "name": "Prakash", "role": "Branch associate" }
+      {
+        "name": "Rupak Kumar",
+        "role": "Proprietor (primary user)"
+      },
+      {
+        "name": "Karthi",
+        "role": "Manager"
+      },
+      {
+        "name": "Prakash",
+        "role": "Branch associate"
+      }
     ],
-    "bank_for_cashless": { "bank": "IndusInd Bank", "account_number": "259080742507", "ifsc": "INDB0000202", "branch": "Dharmapuri Main", "ref": "S1" },
+    "bank_for_cashless": {
+      "bank": "IndusInd Bank",
+      "account_number": "259080742507",
+      "ifsc": "INDB0000202",
+      "branch": "Dharmapuri Main",
+      "ref": "S1"
+    },
     "branches": {
       "dharmapuri": {
-        "display": "Dharmapuri", "code": "B1", "alias": "DPI", "file_code": "DP",
+        "display": "Dharmapuri",
+        "code": "B1",
+        "alias": "DPI",
+        "file_code": "DP",
         "address": "5/215, Sagadevan Complex, Lakkiampatty, Dharmapuri - 636705, Tamil Nadu",
-        "phone": "9080742507", "work_order_prefix": "B1-",
-        "claim_form_in_instruction_file": { "name": "Motor OD Claim Form", "pages": 1 },
+        "phone": "9080742507",
+        "work_order_prefix": "B1-",
+        "claim_form_in_instruction_file": {
+          "name": "Motor OD Claim Form",
+          "pages": 1
+        },
         "insurers": [],
         "ref": "S2; insurers per branch + file_code from user workflow (2026-11-18)"
       },
       "tiruvannamalai": {
-        "display": "Tiruvannamalai", "code": "B2", "alias": "TVM", "file_code": "TVM",
+        "display": "Tiruvannamalai",
+        "code": "B2",
+        "alias": "TVM",
+        "file_code": "TVM",
         "address": "92, Swetha Complex, Manalurpettai Road, Keelanaikarai - 606601, Tamil Nadu",
-        "phone": "9345616006", "work_order_prefix": "B2-",
-        "claim_form_in_instruction_file": { "name": "Motor Claim Form", "pages": 2,
-          "note": "= pages 1-2 of the Oriental template; pages 3-4 (V-55 voucher, BO intimation) ship in the same packet" },
+        "phone": "9345616006",
+        "work_order_prefix": "B2-",
+        "claim_form_in_instruction_file": {
+          "name": "Motor Claim Form",
+          "pages": 2,
+          "note": "= pages 1-2 of the Oriental template; pages 3-4 (V-55 voucher, BO intimation) ship in the same packet"
+        },
         "insurers": [
-          { "id": "oriental", "display": "Oriental Insurance", "file_short": "Oriental", "form_id": "oriental_insurance.motor_claim_form" }
+          {
+            "id": "oriental",
+            "display": "Oriental Insurance",
+            "file_short": "Oriental",
+            "form_id": "oriental_insurance.motor_claim_form"
+          }
         ],
         "ref": "S2; insurers per branch + file_code from user workflow (2026-11-18)"
       }
     },
-    "related_business": { "name": "JS Windshields and Hardwares", "owner": "Gnana Prakash J", "address": "65/6, Flour Mill Back Side, Dharmapuri - 636809, Tamil Nadu", "ref": "S2" }
+    "related_business": {
+      "name": "JS Windshields and Hardwares",
+      "owner": "Gnana Prakash J",
+      "address": "65/6, Flour Mill Back Side, Dharmapuri - 636809, Tamil Nadu",
+      "ref": "S2"
+    }
   },
-
   "intake": {
     "policy": "Ask ONLY the questions below, and only when not already provided. Never ask for anything this file or the uploaded documents already supply (S9). Policy number is never asked (S3).",
     "questions": [
-      { "id": "branch", "ask": "Which branch? (Dharmapuri or Tiruvannamalai)", "type": "enum", "values": ["dharmapuri", "tiruvannamalai"], "required": true, "ref": "S3 STEP 1" },
-      { "id": "insurer", "ask": "Which insurance company?", "type": "insurer_for_branch", "required": true,
-        "values_from": "entities.branches.<branch>.insurers[].id", "ref": "user workflow (2026-11-18): branch -> insurer for that branch" },
-      { "id": "claim_mode", "ask": "Cashless or Non-Cashless?", "type": "enum", "values": ["cashless", "non_cashless"], "required": true, "ref": "S3 STEP 1" },
-      { "id": "accident_date", "ask": "Date of accident?", "type": "date", "required": true, "ref": "S3 STEP 1" },
-      { "id": "accident_time", "ask": "Time of accident? (AM or PM)", "type": "time_12h", "required": true, "ref": "S3 STEP 1",
-        "format": "hh:mm AM|PM (stored as 24h time)" },
-      { "id": "accident_place", "ask": "Place of accident?", "type": "text", "required": true, "ref": "S3 STEP 1" },
-      { "id": "accident_type", "ask": "Accident type? (Stone hit / Tree branch moving / Tree branch parked)", "type": "enum",
-        "values": ["stone_hit", "tree_branch_moving", "tree_branch_parked"], "required": true, "ref": "S3 STEP 1" },
-      { "id": "estimate_amount", "ask": "Estimate amount? (optional)", "type": "amount", "required": false, "ref": "S3 STEP 1" }
+      {
+        "id": "branch",
+        "ask": "Which branch? (Dharmapuri or Tiruvannamalai)",
+        "type": "enum",
+        "values": [
+          "dharmapuri",
+          "tiruvannamalai"
+        ],
+        "required": true,
+        "ref": "S3 STEP 1"
+      },
+      {
+        "id": "insurer",
+        "ask": "Which insurance company?",
+        "type": "insurer_for_branch",
+        "required": true,
+        "values_from": "entities.branches.<branch>.insurers[].id",
+        "ref": "user workflow (2026-11-18): branch -> insurer for that branch"
+      },
+      {
+        "id": "claim_mode",
+        "ask": "Cashless or Non-Cashless?",
+        "type": "enum",
+        "values": [
+          "cashless",
+          "non_cashless"
+        ],
+        "required": true,
+        "ref": "S3 STEP 1"
+      },
+      {
+        "id": "accident_date",
+        "ask": "Date of accident?",
+        "type": "date",
+        "required": true,
+        "ref": "S3 STEP 1"
+      },
+      {
+        "id": "accident_time",
+        "ask": "Time of accident? (AM or PM)",
+        "type": "time_12h",
+        "required": true,
+        "ref": "S3 STEP 1",
+        "format": "hh:mm AM|PM (stored as 24h time)"
+      },
+      {
+        "id": "accident_place",
+        "ask": "Place of accident?",
+        "type": "text",
+        "required": true,
+        "ref": "S3 STEP 1"
+      },
+      {
+        "id": "accident_type",
+        "ask": "Accident type? (Stone hit / Tree branch moving / Tree branch parked)",
+        "type": "enum",
+        "values": [
+          "stone_hit",
+          "tree_branch_moving",
+          "tree_branch_parked"
+        ],
+        "required": true,
+        "ref": "S3 STEP 1"
+      },
+      {
+        "id": "estimate_amount",
+        "ask": "Estimate amount? (optional)",
+        "type": "amount",
+        "required": false,
+        "ref": "S3 STEP 1"
+      }
     ]
   },
-
   "accident_types": {
-    "stone_hit": { "vehicle_state": "moving", "description": "While the vehicle was in motion, a flying stone projected from a preceding moving truck struck the front windshield, resulting in damage.", "ref": "S4" },
-    "tree_branch_moving": { "vehicle_state": "moving", "description": "A tree branch fell onto the front windshield while the vehicle was in motion, causing damage.", "ref": "S4" },
-    "tree_branch_parked": { "vehicle_state": "parked", "description": "A tree branch fell onto the front windshields while the vehicle was parked, causing damage.", "ref": "S4", "note": "'windshields' plural is verbatim from the instruction file" }
+    "stone_hit": {
+      "vehicle_state": "moving",
+      "description": "While the vehicle was in motion, a flying stone projected from a preceding moving truck struck the front windshield, resulting in damage.",
+      "ref": "S4"
+    },
+    "tree_branch_moving": {
+      "vehicle_state": "moving",
+      "description": "A tree branch fell onto the front windshield while the vehicle was in motion, causing damage.",
+      "ref": "S4"
+    },
+    "tree_branch_parked": {
+      "vehicle_state": "parked",
+      "description": "A tree branch fell onto the front windshields while the vehicle was parked, causing damage.",
+      "ref": "S4",
+      "note": "'windshields' plural is verbatim from the instruction file"
+    }
   },
-
   "derivations": [
-    { "id": "accident_date_from_intake", "sets": "claim.accident_date", "from": "intake.accident_date", "ref": "S3 STEP 1" },
-    { "id": "accident_time_from_intake", "sets": "claim.accident_time", "from": "intake.accident_time", "ref": "S3 STEP 1 / AM-PM rule" },
-    { "id": "accident_place_from_intake", "sets": "claim.accident_place", "from": "intake.accident_place", "ref": "S3 STEP 1" },
-    { "id": "narration_from_accident_type", "sets": "claim.accident_narration", "from": "intake.accident_type", "via": "accident_types.<type>.description", "ref": "S4" },
-    { "id": "occupants_from_vehicle_state", "sets": "claim.occupants_count", "from": "intake.accident_type", "via": "accident_types.<type>.vehicle_state",
-      "map": { "moving": 1, "parked": 0 }, "ref": "S3 'Moving vehicle -> Occupants = 1', 'Parked vehicle -> Occupants = 0'" },
-    { "id": "bank_details_if_cashless", "sets": "claim.bank_details", "from": "intake.claim_mode",
-      "map": { "cashless": "entities.bank_for_cashless", "non_cashless": null }, "ref": "S3 'Cashless claim -> Fill bank details', 'Non-Cashless -> Leave bank details blank'" },
-    { "id": "estimate_from_intake", "sets": "claim.estimate_amount", "from": "intake.estimate_amount", "ref": "S3 STEP 1" },
-    { "id": "form_from_insurer", "sets": "claim.form_id", "from": "intake.insurer", "via": "entities.branches.<branch>.insurers[<insurer>].form_id",
-      "ref": "user workflow (2026-11-18): the insurer chosen for the branch selects the claim form" },
-    { "id": "declaration_date_today", "sets": "claim.declaration_date", "from": "intake.branch", "value": "today (Asia/Kolkata)",
-      "ref": "existing app sample_ui/claim_filler_v2.html (core functionality): declaration date = today" },
-    { "id": "declaration_place_from_branch", "sets": "claim.declaration_place", "from": "intake.branch", "via": "entities.branches.<branch>.display",
-      "ref": "existing app (core functionality) printed the branch town as the declaration place" },
-    { "id": "workshop_from_branch", "sets": "claim.workshop_name", "from": "intake.branch", "value": "entities.business.name",
-      "also_sets": { "claim.workshop_address": "entities.branches.<branch>.address", "claim.workshop_phone": "entities.branches.<branch>.phone" },
-      "ref": "existing app (core functionality) printed the workshop; S2 workshop address font 8; branch decides which workshop" }
+    {
+      "id": "accident_date_from_intake",
+      "sets": "claim.accident_date",
+      "from": "intake.accident_date",
+      "ref": "S3 STEP 1"
+    },
+    {
+      "id": "accident_time_from_intake",
+      "sets": "claim.accident_time",
+      "from": "intake.accident_time",
+      "ref": "S3 STEP 1 / AM-PM rule"
+    },
+    {
+      "id": "accident_place_from_intake",
+      "sets": "claim.accident_place",
+      "from": "intake.accident_place",
+      "ref": "S3 STEP 1"
+    },
+    {
+      "id": "narration_from_accident_type",
+      "sets": "claim.accident_narration",
+      "from": "intake.accident_type",
+      "via": "accident_types.<type>.description",
+      "ref": "S4"
+    },
+    {
+      "id": "occupants_from_vehicle_state",
+      "sets": "claim.occupants_count",
+      "from": "intake.accident_type",
+      "via": "accident_types.<type>.vehicle_state",
+      "map": {
+        "moving": 1,
+        "parked": 0
+      },
+      "ref": "S3 'Moving vehicle -> Occupants = 1', 'Parked vehicle -> Occupants = 0'"
+    },
+    {
+      "id": "bank_details_if_cashless",
+      "sets": "claim.bank_details",
+      "from": "intake.claim_mode",
+      "map": {
+        "cashless": "entities.bank_for_cashless",
+        "non_cashless": null
+      },
+      "ref": "S3 'Cashless claim -> Fill bank details', 'Non-Cashless -> Leave bank details blank'"
+    },
+    {
+      "id": "estimate_from_intake",
+      "sets": "claim.estimate_amount",
+      "from": "intake.estimate_amount",
+      "ref": "S3 STEP 1"
+    },
+    {
+      "id": "form_from_insurer",
+      "sets": "claim.form_id",
+      "from": "intake.insurer",
+      "via": "entities.branches.<branch>.insurers[<insurer>].form_id",
+      "ref": "user workflow (2026-11-18): the insurer chosen for the branch selects the claim form"
+    },
+    {
+      "id": "declaration_date_today",
+      "sets": "claim.declaration_date",
+      "from": "intake.branch",
+      "value": "today (Asia/Kolkata)",
+      "ref": "existing app sample_ui/claim_filler_v2.html (core functionality): declaration date = today"
+    },
+    {
+      "id": "declaration_place_from_branch",
+      "sets": "claim.declaration_place",
+      "from": "intake.branch",
+      "via": "entities.branches.<branch>.display",
+      "ref": "existing app (core functionality) printed the branch town as the declaration place"
+    },
+    {
+      "id": "workshop_from_branch",
+      "sets": "claim.workshop_name",
+      "from": "intake.branch",
+      "value": "entities.business.name",
+      "also_sets": {
+        "claim.workshop_address": "entities.branches.<branch>.address",
+        "claim.workshop_phone": "entities.branches.<branch>.phone"
+      },
+      "ref": "existing app (core functionality) printed the workshop; S2 workshop address font 8; branch decides which workshop"
+    }
   ],
-
   "output": {
     "file_name": "{insurer_file_short}_{customer_name}_{branch_file_code}.pdf",
     "customer_name": "insured name as filled on the form (from the RC), upper-case, spaces -> '_', only A-Z 0-9 _ kept",
@@ -95,68 +275,272 @@
     "pages": "the whole template packet",
     "ref": "user workflow (2026-11-18)"
   },
-
   "app": {
     "auth": "Google sign-in; only allow-listed email ids",
     "default_user_name": "Rupak",
-    "flow": ["sign in", "branch", "insurer for branch", "upload customer PDF", "intake details", "submit", "review flagged items (only if any)", "download"],
+    "flow": [
+      "sign in",
+      "branch",
+      "insurer for branch",
+      "upload customer PDF",
+      "intake details",
+      "submit",
+      "review flagged items (only if any)",
+      "download"
+    ],
+    "messages": {
+      "credit_exhausted": "Claude API credit has run out, so documents can't be read right now. Your details are saved. Please inform the admin to recharge, then tap Try again."
+    },
     "ref": "user workflow (2026-11-18)"
   },
-
   "rules": [
-    { "id": "yes_no_always_no", "applies_to": "every Yes/No field on the form", "value": false, "overrides_documents": true,
+    {
+      "id": "yes_no_always_no",
+      "applies_to": "every Yes/No field on the form",
+      "value": false,
+      "overrides_documents": true,
       "detect": "a data field bound to a pair of anchors '<field>#yes' / '<field>#no' in the form definition",
-      "render": { "mark": "underline_bar", "target": "label of the 'No' option" },
-      "ref": "S3 'All Yes/No fields -> Mark \"No\" (underline with filled rectangle)'" },
-    { "id": "am_pm_underline", "applies_to": "AM/PM indicator", "render": { "mark": "underline", "target": "the correct am/pm token" }, "ref": "S3 'AM/PM -> Underline the correct one'" },
-    { "id": "no_mobile_leave_blank", "applies_to": "insured mobile", "rule": "if no mobile number is available, leave the mobile field empty (never placeholder text)", "ref": "S3" },
-    { "id": "driver_from_dl_only", "applies_to": "all driver details", "allowed_sources": ["driving_licence"],
-      "form_field_prefix": "driver.", "allowed_fact_prefixes": ["licence."],
-      "consequence": "driver fields not printed on the DL (e.g. relationship to insured) are left blank; no inference", "ref": "S3 'Driver details -> Extract from DL document only'" },
-    { "id": "policy_number_from_policy", "applies_to": "policy number", "allowed_sources": ["insurance_policy_schedule"], "never_ask": true, "ref": "S3 'Policy No -> Extract from insurance document (do not ask user)'" },
-    { "id": "state_full_name", "applies_to": "any state value in any field", "replace": { "TN": "Tamil Nadu" }, "never": ["TN"], "ref": "S2 + S9 'State field -> always \"Tamil Nadu\" (never \"TN\")'" },
-    { "id": "no_example_hints", "applies_to": "apps", "rule": "do not show 'eg.' or example hints", "ref": "S9" }
+      "render": {
+        "mark": "underline_bar",
+        "target": "label of the 'No' option"
+      },
+      "ref": "S3 'All Yes/No fields -> Mark \"No\" (underline with filled rectangle)'"
+    },
+    {
+      "id": "am_pm_underline",
+      "applies_to": "AM/PM indicator",
+      "render": {
+        "mark": "underline",
+        "target": "the correct am/pm token"
+      },
+      "ref": "S3 'AM/PM -> Underline the correct one'"
+    },
+    {
+      "id": "no_mobile_leave_blank",
+      "applies_to": "insured mobile",
+      "rule": "if no mobile number is available, leave the mobile field empty (never placeholder text)",
+      "ref": "S3"
+    },
+    {
+      "id": "driver_from_dl_only",
+      "applies_to": "all driver details",
+      "allowed_sources": [
+        "driving_licence"
+      ],
+      "form_field_prefix": "driver.",
+      "allowed_fact_prefixes": [
+        "licence."
+      ],
+      "consequence": "driver fields not printed on the DL (e.g. relationship to insured) are left blank; no inference",
+      "ref": "S3 'Driver details -> Extract from DL document only'"
+    },
+    {
+      "id": "policy_number_from_policy",
+      "applies_to": "policy number",
+      "allowed_sources": [
+        "insurance_policy_schedule"
+      ],
+      "never_ask": true,
+      "ref": "S3 'Policy No -> Extract from insurance document (do not ask user)'"
+    },
+    {
+      "id": "state_full_name",
+      "applies_to": "any state value in any field",
+      "replace": {
+        "TN": "Tamil Nadu"
+      },
+      "never": [
+        "TN"
+      ],
+      "ref": "S2 + S9 'State field -> always \"Tamil Nadu\" (never \"TN\")'"
+    },
+    {
+      "id": "no_example_hints",
+      "applies_to": "apps",
+      "rule": "do not show 'eg.' or example hints",
+      "ref": "S9"
+    }
   ],
-
   "source_precedence": {
     "policy": "Facts are taken from the instructed document first. Another document is used only when the instructed one is absent, and is flagged for review.",
     "facts": {
-      "person.name": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> Insured name" },
-      "person.address": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> address" },
-      "vehicle.registration_number": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> reg no" },
-      "vehicle.make": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> make" },
-      "vehicle.model": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> model" },
-      "vehicle.engine_number": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> engine no" },
-      "vehicle.chassis_number": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> chassis no" },
-      "vehicle.mfg_year": { "instructed": ["vehicle_rc"], "ref": "S5 FROM RC -> mfg year" },
-      "licence.holder_name": { "instructed": ["driving_licence"], "strict": true, "ref": "S3 + S5 FROM DL -> Driver name" },
-      "licence.date_of_birth": { "instructed": ["driving_licence"], "strict": true, "ref": "S5 FROM DL -> DOB" },
-      "licence.number": { "instructed": ["driving_licence"], "strict": true, "ref": "S5 FROM DL -> DL number" },
-      "licence.valid_till_transport": { "instructed": ["driving_licence"], "strict": true, "ref": "S5 FROM DL -> DL valid till" },
-      "licence.valid_till_non_transport": { "instructed": ["driving_licence"], "strict": true, "ref": "S5 FROM DL -> DL valid till" },
-      "policy.insurer": { "instructed": ["insurance_policy_schedule"], "ref": "S5 FROM POLICY -> Insurer name" },
-      "policy.number": { "instructed": ["insurance_policy_schedule"], "strict": true, "ref": "S3 + S5 FROM POLICY -> policy number" },
-      "policy.period_from": { "instructed": ["insurance_policy_schedule"], "ref": "S5 FROM POLICY -> start date" },
-      "policy.period_to": { "instructed": ["insurance_policy_schedule"], "ref": "S5 FROM POLICY -> end date" },
-      "policy.idv": { "instructed": ["insurance_policy_schedule"], "ref": "S5 FROM POLICY -> IDV" },
-      "person.aadhaar_last4": { "instructed": ["aadhaar_card"], "ref": "S5 FROM AADHAAR -> last 4 digits" },
-      "person.pan": { "instructed": ["pan_card"], "ref": "S5 FROM PAN -> PAN number" }
+      "person.name": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> Insured name"
+      },
+      "person.address": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> address"
+      },
+      "vehicle.registration_number": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> reg no"
+      },
+      "vehicle.make": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> make"
+      },
+      "vehicle.model": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> model"
+      },
+      "vehicle.engine_number": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> engine no"
+      },
+      "vehicle.chassis_number": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> chassis no"
+      },
+      "vehicle.mfg_year": {
+        "instructed": [
+          "vehicle_rc"
+        ],
+        "ref": "S5 FROM RC -> mfg year"
+      },
+      "licence.holder_name": {
+        "instructed": [
+          "driving_licence"
+        ],
+        "strict": true,
+        "ref": "S3 + S5 FROM DL -> Driver name"
+      },
+      "licence.date_of_birth": {
+        "instructed": [
+          "driving_licence"
+        ],
+        "strict": true,
+        "ref": "S5 FROM DL -> DOB"
+      },
+      "licence.number": {
+        "instructed": [
+          "driving_licence"
+        ],
+        "strict": true,
+        "ref": "S5 FROM DL -> DL number"
+      },
+      "licence.valid_till_transport": {
+        "instructed": [
+          "driving_licence"
+        ],
+        "strict": true,
+        "ref": "S5 FROM DL -> DL valid till"
+      },
+      "licence.valid_till_non_transport": {
+        "instructed": [
+          "driving_licence"
+        ],
+        "strict": true,
+        "ref": "S5 FROM DL -> DL valid till"
+      },
+      "policy.insurer": {
+        "instructed": [
+          "insurance_policy_schedule"
+        ],
+        "ref": "S5 FROM POLICY -> Insurer name"
+      },
+      "policy.number": {
+        "instructed": [
+          "insurance_policy_schedule"
+        ],
+        "strict": true,
+        "ref": "S3 + S5 FROM POLICY -> policy number"
+      },
+      "policy.period_from": {
+        "instructed": [
+          "insurance_policy_schedule"
+        ],
+        "ref": "S5 FROM POLICY -> start date"
+      },
+      "policy.period_to": {
+        "instructed": [
+          "insurance_policy_schedule"
+        ],
+        "ref": "S5 FROM POLICY -> end date"
+      },
+      "policy.idv": {
+        "instructed": [
+          "insurance_policy_schedule"
+        ],
+        "ref": "S5 FROM POLICY -> IDV"
+      },
+      "person.aadhaar_last4": {
+        "instructed": [
+          "aadhaar_card"
+        ],
+        "ref": "S5 FROM AADHAAR -> last 4 digits"
+      },
+      "person.pan": {
+        "instructed": [
+          "pan_card"
+        ],
+        "ref": "S5 FROM PAN -> PAN number"
+      }
     }
   },
-
   "extraction": {
     "trigger": "When customer documents are uploaded, extract all fields automatically (S5, S9)",
     "required_by_document": {
-      "vehicle_rc": ["owner_name", "address", "regn_number", "maker_name", "model_name", "engine_number", "chassis_number", "mfg_month_year"],
-      "driving_licence": ["holder_name", "date_of_birth", "dl_number", "valid_till_transport", "valid_till_non_transport"],
-      "insurance_policy_schedule": ["insurer_name", "policy_number", "period_from", "period_to", "idv"],
-      "aadhaar_card": ["aadhaar_last4"],
-      "pan_card": ["pan_number"]
+      "vehicle_rc": [
+        "owner_name",
+        "address",
+        "regn_number",
+        "maker_name",
+        "model_name",
+        "engine_number",
+        "chassis_number",
+        "mfg_month_year"
+      ],
+      "driving_licence": [
+        "holder_name",
+        "date_of_birth",
+        "dl_number",
+        "valid_till_transport",
+        "valid_till_non_transport"
+      ],
+      "insurance_policy_schedule": [
+        "insurer_name",
+        "policy_number",
+        "period_from",
+        "period_to",
+        "idv"
+      ],
+      "aadhaar_card": [
+        "aadhaar_last4"
+      ],
+      "pan_card": [
+        "pan_number"
+      ]
     },
     "commercial_vehicle_extra": {
-      "fitness_certificate": ["certificate_number", "valid_till"],
-      "vehicle_permit": ["permit_number", "valid_from", "valid_to"],
-      "tax_receipt": ["receipt_number", "valid_from", "valid_to"],
+      "fitness_certificate": [
+        "certificate_number",
+        "valid_till"
+      ],
+      "vehicle_permit": [
+        "permit_number",
+        "valid_from",
+        "valid_to"
+      ],
+      "tax_receipt": [
+        "receipt_number",
+        "valid_from",
+        "valid_to"
+      ],
       "ref": "S5 For commercial vehicles also extract FC number & validity, Permit number & validity, Tax receipt number & validity"
     },
     "model_in_instruction_file": "claude-sonnet-4-20250514",
@@ -166,45 +550,90 @@
     "response_format": "JSON only (no markdown, no explanation)",
     "ref": "S5"
   },
-
   "render_policy": {
     "method": "reportlab overlay merged into the original PDF (form_filler.py); never annotations - annotations do not print",
     "output": "always physically printed; embedded text",
     "text_align": "center",
     "font_size": 9,
-    "font_size_by_field": { "workshop_address": 8 },
+    "font_size_by_field": {
+      "workshop_address": 8
+    },
     "min_font_size": 6,
     "fit": "all text must fall within field boundaries; never overflow into adjacent fields or form lines; reduce lines or font size for multi-line text",
     "comb_overflow": "continuous_text_centered",
     "comb_overflow_note": "When a value has more characters than the printed boxes (e.g. a 19-character policy number in 16 boxes), print it unchanged as continuous centered text within the same box row, rather than truncating or overflowing.",
-    "marks": { "yes_no": "underline_bar", "am_pm": "underline", "other_checkbox": "tick" },
+    "marks": {
+      "yes_no": "underline_bar",
+      "am_pm": "underline",
+      "other_checkbox": "tick"
+    },
     "printer_safe_margin_mm": 5,
     "printer_safe_margin_note": "ASSUMPTION - the instruction file requires accounting for printer margins but gives no figure; 5 mm is a common minimum for office printers.",
     "page_size_note": "A4 is quoted as 595.56 x 842.04 pt; verify per form (the Oriental template is 595.27 x 841.89 pt).",
     "ref": "S2 RULES FOR ALL FORMS, S3 PRINT ALIGNMENT / PDF FILLING METHOD, S9"
   },
-
   "work_orders": {
-    "serial_format": { "dharmapuri": "B1-001", "tiruvannamalai": "B2-001" },
-    "required_fields": ["customer name", "customer phone", "vehicle reg no", "vehicle model", "work description (windshield type)",
-                        "estimate amount", "final amount", "payment status", "payment mode", "insurance company name (if applicable)",
-                        "technician name", "delivery date & time"],
-    "payment_status": ["Paid", "Pending", "Partial"],
-    "payment_mode": ["Cash", "Insurance", "UPI", "Credit", "Cheque"],
+    "serial_format": {
+      "dharmapuri": "B1-001",
+      "tiruvannamalai": "B2-001"
+    },
+    "required_fields": [
+      "customer name",
+      "customer phone",
+      "vehicle reg no",
+      "vehicle model",
+      "work description (windshield type)",
+      "estimate amount",
+      "final amount",
+      "payment status",
+      "payment mode",
+      "insurance company name (if applicable)",
+      "technician name",
+      "delivery date & time"
+    ],
+    "payment_status": [
+      "Paid",
+      "Pending",
+      "Partial"
+    ],
+    "payment_mode": [
+      "Cash",
+      "Insurance",
+      "UPI",
+      "Credit",
+      "Cheque"
+    ],
     "ref": "S6"
   },
   "letterpads": {
-    "js_windshields": { "heading": "JS WINDSHIELDS", "branch": "Lakkiampatty, Dharmapuri - 636705, Tamil Nadu", "phone": "9080742507",
-                        "email": "jswindshields21@gmail.com", "gstin": "33BVOPR2356C1ZK", "style": "black & white only" },
-    "js_windshields_and_hardwares": { "heading": "JS WINDSHIELDS AND HARDWARES", "owner": "Gnana Prakash J",
-                                      "address": "65/6, Flour Mill Back Side, Dharmapuri - 636809, Tamil Nadu",
-                                      "email": "jswindshields21@gmail.com", "gstin": "33BVOPR2356C1ZK", "style": "black & white only" },
+    "js_windshields": {
+      "heading": "JS WINDSHIELDS",
+      "branch": "Lakkiampatty, Dharmapuri - 636705, Tamil Nadu",
+      "phone": "9080742507",
+      "email": "jswindshields21@gmail.com",
+      "gstin": "33BVOPR2356C1ZK",
+      "style": "black & white only"
+    },
+    "js_windshields_and_hardwares": {
+      "heading": "JS WINDSHIELDS AND HARDWARES",
+      "owner": "Gnana Prakash J",
+      "address": "65/6, Flour Mill Back Side, Dharmapuri - 636809, Tamil Nadu",
+      "email": "jswindshields21@gmail.com",
+      "gstin": "33BVOPR2356C1ZK",
+      "style": "black & white only"
+    },
     "ref": "S7"
   },
   "app_conventions": {
-    "sounds": { "success": "C-E-G chime", "error": "low buzz" },
+    "sounds": {
+      "success": "C-E-G chime",
+      "error": "low buzz"
+    },
     "platform": "must work on a phone browser, no laptop dependency",
-    "existing_apps": ["claim_filler_v2.html (production, Netlify)", "backend/main.py + form_filler.py (v1, local server)"],
+    "existing_apps": [
+      "claim_filler_v2.html (production, Netlify)",
+      "backend/main.py + form_filler.py (v1, local server)"
+    ],
     "ref": "S8, S9"
   }
 }
