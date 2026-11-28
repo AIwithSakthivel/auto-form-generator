@@ -1,0 +1,57 @@
+{
+  "_comment": "Fictional test record. Validates against data_schema in oriental_motor_claim_form.definition.json / models.MotorClaimForm.",
+  "office_use": { "date_of_inward": null, "claim_number": null },
+  "policy": {
+    "number": "411204/31/26/88",
+    "period_from": "2026-03-15",
+    "period_to": "2027-03-14",
+    "other_insurance_details": "None"
+  },
+  "insured": {
+    "name": "Arun Kumar Venkatesan",
+    "address": "No. 14, Gandhi Nagar 2nd Street, Near Arunachaleswarar Temple, Tiruvannamalai",
+    "pincode": "606601",
+    "mobile": "9876543210",
+    "pan": "ABCPV1234K",
+    "email": "arun.v@example.com"
+  },
+  "vehicle": { "registration_number": "TN-25-AB-1234", "financier_interest": true },
+  "accident": {
+    "date": "2026-10-28",
+    "time": "18:40",
+    "place": "Vellore Road, Tiruvannamalai",
+    "narration": "While proceeding towards Vellore at moderate speed, a two-wheeler suddenly crossed the road near the bus stand junction. To avoid hitting the rider the driver braked and swerved left, and the car hit the road-side median. Front bumper, bonnet, left headlamp and windshield were damaged. No one was injured.",
+    "purpose_of_use": "Private / own use",
+    "goods_carried": null,
+    "occupants_count": 3,
+    "police": { "reported": false, "fir_number": null, "fir_date": null, "station": null }
+  },
+  "driver": {
+    "name": "Arun Kumar Venkatesan",
+    "license_number": "TN25 20150012345",
+    "license_expiry": "2035-06-09",
+    "relationship": "self",
+    "relationship_other": null
+  },
+  "third_party": {
+    "has_loss": false,
+    "occupants": [
+      { "name": "Priya Arun", "age": 34, "gender": "F", "capacity": "Relative", "death": false, "injury": true, "injury_nature": "Minor bruise" }
+    ],
+    "non_occupants": [],
+    "notice_served": false,
+    "witnesses": "S. Murugan, shop owner, Bus Stand Road, Ph 9443012345",
+    "property_damage": "Road median paint scraped. No other vehicle involved."
+  },
+  "declaration": { "date": "2026-11-04", "place": "Tiruvannamalai" },
+  "satisfaction_voucher": {
+    "repairer_name": "JS Windshields & Auto Works",
+    "bill_number": "JSW/2026/0412",
+    "bill_date": "2026-11-12",
+    "amount": "48750.00",
+    "amount_in_words": null,
+    "date": "2026-11-14"
+  },
+  "intimation": { "date": null },
+  "signatures": { "insured_image": null, "repairer_image": null }
+}

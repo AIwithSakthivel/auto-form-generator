@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "form_schemas/_spec/form_definition.schema.json",
+  "title": "Form definition (vendor-neutral contract)",
+  "description": "Every form under form_schemas/<vendor>/<form>/<name>.definition.json must validate against this. One file per form: template binding + data schema + rendering rules + anchors. Coordinates are PDF points, top-left origin, y down.",
+  "type": "object",
+  "required": ["form_id", "form_version", "template", "data_schema", "rendering", "anchors"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "form_id": { "type": "string", "pattern": "^[a-z0-9_]+\\.[a-z0-9_]+$", "description": "<vendor>.<form>" },
+    "form_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "vendor": { "type": "string" },
+    "title": { "type": "string" },
+    "sections": { "type": "object", "additionalProperties": { "type": "string" } },
+    "data_model": { "type": "string", "description": "Optional code model mirroring data_schema, e.g. models.py:ClassName" },
+    "data_schema": {
+      "type": "object",
+      "description": "Embedded JSON Schema (2020-12) of the data. Every {path} used by anchors must resolve inside it.",
+      "required": ["type", "properties"]
+    },
+    "kvp_mapping": {
+      "type": ["object", "null"],
+      "description": "Mapping layer: data_schema fields <- facts reconciled from uploaded documents (kvp_pipeline), via named transforms.",
+      "properties": {
+        "version": { "type": "string" },
+        "rules": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["field", "facts", "transform"],
+            "properties": {
+              "field": { "type": "string", "description": "data_schema path" },
+              "facts": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+              "transform": { "type": "string", "description": "name in kvp_pipeline/transforms.py" },
+              "selectors": { "type": "array", "items": { "type": "string" }, "description": "facts that only choose between sources, never supply the value" },
+              "review": { "type": "boolean" },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "user_input_fields": { "type": "array", "items": { "type": "string" } },
+        "not_filled_by_applicant": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "required": ["coordinate_system", "pages", "formatters"],
+      "properties": {
+        "coordinate_system": { "type": "object" },
+        "pages": {
+          "type": "array",
+          "items": { "type": "object", "required": ["index", "width", "height"],
+            "properties": { "index": { "type": "integer" }, "width": { "type": "number" }, "height": { "type": "number" } } }
+        },
+        "kinds": { "type": "object" },
+        "value_syntax": { "type": "object" },
+        "when_ops": { "type": "object" },
+        "formatters": { "type": "object", "additionalProperties": { "type": "string" } }
+      }
+    },
+    "template": {
+      "type": "object",
+      "required": ["path", "sha256", "page_count"],
+      "properties": {
+        "path": { "type": "string", "description": "Repo-relative path of the blank template PDF" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Filler must refuse to run if the template hash differs" },
+        "page_count": { "type": "integer", "minimum": 1 },
+        "source": { "type": "string" }
+      }
+    },
+    "build_errors": { "type": "array", "maxItems": 0 },
+    "anchors": { "type": "array", "items": { "$ref": "#/$defs/anchor" } }
+  },
+  "$defs": {
+    "rect": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+    "when": {
+      "type": "object", "required": ["path", "op"],
+      "properties": {
+        "path": { "type": "string" },
+        "op": { "enum": ["true", "false", "eq", "not_null", "am", "pm"] },
+        "value": {}
+      }
+    },
+    "anchor": {
+      "type": "object",
+      "required": ["id", "page", "kind", "rect", "label"],
+      "properties": {
+        "id": { "type": "string", "description": "Unique within the form" },
+        "page": { "type": "integer", "minimum": 0 },
+        "kind": { "enum": ["comb", "text", "multiline", "checkbox", "mark", "mask", "image"] },
+        "label": { "type": "string", "description": "Printed caption next to the field (human / LLM context)" },
+        "rect": { "$ref": "#/$defs/rect" },
+        "baseline": { "type": "number" },
+        "cells": { "type": "array", "items": { "$ref": "#/$defs/rect" } },
+        "max_chars": { "type": "integer" },
+        "value": { "type": "string", "description": "Template: {path|formatter} with optional [[ ]] segments" },
+        "fallback": { "type": "array", "items": { "type": "string" } },
+        "when": { "$ref": "#/$defs/when" },
+        "guide": { "type": "string" },
+        "clear_guide": { "type": "boolean" },
+        "flow_group": { "type": "string" },
+        "flow_order": { "type": "integer" },
+        "filled_by": { "enum": ["insured", "insurer", "repairer"] },
+        "note": { "type": "string" },
+        "font_size": { "type": "number" },
+        "min_font_size": { "type": "number" },
+        "line_height": { "type": "number" },
+        "align": { "enum": ["left", "center", "right"] },
+        "mark": { "enum": ["tick", "ellipse"] },
+        "fill": { "type": "string" },
+        "fit": { "enum": ["contain"] },
+        "image_height_mm": { "type": "number" }
+      },
+      "allOf": [
+        { "if": { "properties": { "kind": { "const": "comb" } } }, "then": { "required": ["cells", "value", "baseline"] } },
+        { "if": { "properties": { "kind": { "const": "text" } } }, "then": { "required": ["value", "baseline"] } },
+        { "if": { "properties": { "kind": { "enum": ["multiline", "image"] } } }, "then": { "required": ["value"] } },
+        { "if": { "properties": { "kind": { "enum": ["checkbox", "mark", "mask"] } } }, "then": { "required": ["when"] } }
+      ]
+    }
+  }
+}

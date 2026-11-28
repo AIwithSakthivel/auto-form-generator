@@ -1,0 +1,12 @@
+anthropic>=2.10
+pydantic>=2.14
+pymupdf>=2.1
+pillow>=13.0
+reportlab>=4.0
+fastapi>=0.163
+uvicorn[standard]>=0.54
+python-multipart>=0.0.34
+google-auth>=2.62
+requests>=2.34
+itsdangerous>=2.2
+tzdata>=2026.6

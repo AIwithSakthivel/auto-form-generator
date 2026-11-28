@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#e8f4fd">
+<title>Claim Forms</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f7ac7'/%3E%3Cpath d='M7 20c3-7 15-7 18 0' stroke='white' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="https://accounts.google.com/gsi/client" async defer></script>
+<style>
+  :root {
+    --bg: #eef6fc;
+    --bg-2: #e2f0fb;
+    --card: #ffffff;
+    --ink: #0f2a43;
+    --ink-2: #48627a;
+    --ink-3: #8aa1b5;
+    --line: #d6e7f5;
+    --primary: #1f7ac7;
+    --primary-2: #165f9e;
+    --primary-soft: #e3f1fc;
+    --accent: #5bb4f0;
+    --ok: #138a5b;
+    --ok-soft: #e4f6ee;
+    --warn: #b7791f;
+    --warn-soft: #fff6e5;
+    --err: #c53030;
+    --err-soft: #fdecec;
+    --radius: 18px;
+    --shadow: 0 1px 2px rgba(15, 42, 67, .04), 0 8px 24px rgba(31, 122, 199, .08);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: radial-gradient(1200px 600px at 10% -10%, #d9ecfb 0%, transparent 60%),
+                radial-gradient(900px 500px at 110% 10%, #e7f4ff 0%, transparent 55%), var(--bg);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+  button, input { font: inherit; color: inherit; }
+  .wrap { max-width: 560px; margin: 0 auto; padding: 16px 16px 40px; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 6px 2px 18px; }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .logo { width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
+          background: linear-gradient(135deg, var(--accent), var(--primary)); box-shadow: 0 6px 16px rgba(31,122,199,.3); }
+  .brand h1 { font-size: 16px; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+  .brand small { display: block; font-size: 12px; color: var(--ink-2); font-weight: 500; }
+  .user { display: none; align-items: center; gap: 8px; background: var(--card); border: 1px solid var(--line);
+          border-radius: 999px; padding: 4px 4px 4px 12px; font-size: 13px; font-weight: 600; }
+  .user.on { display: flex; }
+  .user button { border: 0; background: var(--primary-soft); color: var(--primary-2); border-radius: 999px;
+                 padding: 6px 10px; font-size: 12px; font-weight: 600; cursor: pointer; }
+
+  /* stepper */
+  .steps { display: none; gap: 6px; margin: 0 2px 16px; }
+  .steps.on { display: flex; }
+  .steps i { flex: 1; height: 5px; border-radius: 999px; background: #d3e6f6; transition: background .3s; }
+  .steps i.done { background: var(--primary); }
+  .steps i.now { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+          box-shadow: var(--shadow); padding: 22px; animation: rise .25s ease; }
+  @keyframes rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  .eyebrow { font-size: 12px; font-weight: 700; color: var(--primary); letter-spacing: .06em; text-transform: uppercase; }
+  h2 { font-size: 22px; margin: 4px 0 4px; letter-spacing: -.02em; }
+  .sub { color: var(--ink-2); font-size: 14px; margin: 0 0 18px; line-height: 1.45; }
+  .view { display: none; }
+  .view.on { display: block; }
+
+  /* choice tiles */
+  .tiles { display: grid; gap: 12px; }
+  .tile { display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; background: #fbfdff;
+          border: 1.5px solid var(--line); border-radius: 14px; padding: 14px 16px; cursor: pointer;
+          transition: border-color .15s, background .15s, transform .05s; }
+  .tile:hover { border-color: #a9d2f3; background: #f6fbff; }
+  .tile:active { transform: scale(.99); }
+  .tile.sel { border-color: var(--primary); background: var(--primary-soft); box-shadow: 0 0 0 3px rgba(31,122,199,.12); }
+  .tile .ic { width: 44px; height: 44px; flex: none; border-radius: 12px; display: grid; place-items: center;
+              background: var(--primary-soft); color: var(--primary-2); font-weight: 800; font-size: 13px; }
+  .tile.sel .ic { background: var(--primary); color: #fff; }
+  .tile b { display: block; font-size: 15px; }
+  .tile span { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 2px; line-height: 1.35; }
+  .tile.disabled { opacity: .55; cursor: not-allowed; }
+  .empty { border: 1.5px dashed var(--line); border-radius: 14px; padding: 22px; text-align: center; color: var(--ink-2); font-size: 14px; }
+
+  /* upload */
+  .drop { display: block; width: 100%; position: relative; border: 2px dashed #b9daf4; border-radius: 16px; padding: 30px 18px; text-align: center;
+          background: linear-gradient(180deg, #f7fbff, #eef7fe); transition: .15s; cursor: pointer; }
+  .drop.over { border-color: var(--primary); background: var(--primary-soft); }
+  .drop.has { border-style: solid; border-color: #9fd3bd; background: var(--ok-soft); }
+  .drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .drop .big { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 16px; display: grid; place-items: center;
+               background: #fff; box-shadow: var(--shadow); color: var(--primary); }
+  .drop b { display: block; font-size: 15px; }
+  .drop > span { display: block; font-size: 12.5px; color: var(--ink-2); margin-top: 3px; }
+  .drop input { z-index: 2; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 10px; }
+  .chip { font-size: 11.5px; font-weight: 600; color: var(--primary-2); background: #fff; border: 1px solid var(--line);
+          border-radius: 999px; padding: 3px 9px; }
+  .fileinfo { margin-top: 10px; font-size: 13px; font-weight: 600; color: var(--ok); word-break: break-all; }
+
+  /* fields */
+  .field { margin-bottom: 16px; }
+  .field > label { display: block; font-size: 13px; font-weight: 650; color: var(--ink-2); margin-bottom: 7px; }
+  .field .opt { color: var(--ink-3); font-weight: 500; }
+  .input { width: 100%; height: 48px; border: 1.5px solid var(--line); border-radius: 12px; padding: 0 14px;
+           background: #fbfdff; outline: none; font-size: 16px; transition: border-color .15s, box-shadow .15s; }
+  .input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(31,122,199,.14); background: #fff; }
+  .row2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+  .row2 > *, .tile > div, .input { min-width: 0; }
+  .input[type="date"], .input[type="time"] { -webkit-appearance: none; appearance: none; display: block; padding: 0 8px 0 12px; font-size: 15px; }
+  #dtMsg { margin: -6px 0 14px; }
+  .tile .ic svg { width: 22px; height: 22px; }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: var(--bg-2); padding: 5px; border-radius: 14px; }
+  .seg button { height: 42px; border: 0; border-radius: 10px; background: transparent; font-weight: 650; color: var(--ink-2); cursor: pointer; }
+  .seg button.sel { background: #fff; color: var(--primary-2); box-shadow: 0 2px 8px rgba(15,42,67,.08); }
+  .hint { font-size: 12.5px; color: var(--ink-2); margin-top: 7px; min-height: 1em; }
+  .hint.ok { color: var(--primary-2); font-weight: 600; }
+  .hint.amt { color: var(--err); font-weight: 700; font-size: 14px; }
+  .count { float: right; font-weight: 600; color: var(--ink-3); }
+  .count.full { color: var(--warn); }
+  .types .tile { padding: 12px 14px; }
+
+  /* buttons */
+  .actions { display: flex; gap: 10px; margin-top: 20px; }
+  .btn { flex: 1; height: 52px; border: 0; border-radius: 14px; font-weight: 700; font-size: 16px; cursor: pointer;
+         display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; transition: .15s; }
+  .btn.primary { background: linear-gradient(180deg, #2b8ad8, var(--primary)); color: #fff; box-shadow: 0 8px 18px rgba(31,122,199,.28); }
+  .btn.primary:hover { background: var(--primary-2); }
+  .btn.primary:disabled { background: #b8d3ea; box-shadow: none; cursor: not-allowed; }
+  .btn.ghost { flex: 0 0 auto; padding: 0 18px; background: #fff; color: var(--ink-2); border: 1.5px solid var(--line); }
+  .btn.ok { background: linear-gradient(180deg, #1aa06b, var(--ok)); color: #fff; box-shadow: 0 8px 18px rgba(19,138,91,.25); }
+
+  /* progress */
+  .stages { list-style: none; padding: 0; margin: 6px 0 0; }
+  .stages li { display: flex; align-items: center; gap: 12px; padding: 11px 0; color: var(--ink-3); font-weight: 600; font-size: 14.5px; }
+  .stages li .dot { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #cfe3f3; flex: none; display: grid; place-items: center; }
+  .stages li.now { color: var(--ink); }
+  .stages li.now .dot { border-color: var(--primary); border-top-color: transparent; animation: spin .8s linear infinite; }
+  .stages li.done { color: var(--ink-2); }
+  .stages li.done .dot { background: var(--primary); border-color: var(--primary); }
+  .stages li.done .dot::after { content: ""; width: 8px; height: 4px; border: 2px solid #fff; border-top: 0; border-right: 0; transform: rotate(-45deg) translate(1px,-1px); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* review */
+  .rv { border: 1.5px solid #f3dcae; background: var(--warn-soft); border-radius: 14px; padding: 14px; margin-bottom: 12px; }
+  .rv b { font-size: 14px; }
+  .rv ul { margin: 6px 0 10px 18px; padding: 0; font-size: 12.5px; color: #7a5a1c; }
+
+  /* banners */
+  .banner { display: none; margin-top: 14px; border-radius: 12px; padding: 12px 14px; font-size: 14px; font-weight: 600; }
+  .banner.on { display: block; }
+  .banner.err { background: var(--err-soft); color: var(--err); }
+  .banner.info { background: var(--primary-soft); color: var(--primary-2); }
+
+  .done-ic { width: 72px; height: 72px; margin: 4px auto 14px; border-radius: 22px; display: grid; place-items: center;
+             background: var(--ok-soft); color: var(--ok); }
+  .fname { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13.5px; background: var(--bg-2);
+           border-radius: 10px; padding: 10px 12px; word-break: break-all; text-align: center; margin: 4px 0 6px; }
+  .center { text-align: center; }
+  .signin-box { display: grid; gap: 12px; justify-items: center; margin-top: 8px; }
+  .devnote { font-size: 12px; color: var(--ink-3); }
+  footer { text-align: center; color: var(--ink-3); font-size: 12px; margin-top: 22px; }
+  @media (max-width: 380px) { .row2 { grid-template-columns: 1fr; } .card { padding: 18px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand">
+      <div class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 15c3.5-8 14.5-8 18 0" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M7 15.5c2.3-4.3 7.7-4.3 10 0" stroke="#fff" stroke-opacity=".55" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div><h1 id="brandName">Claim Forms</h1><small>Insurance claim forms</small></div>
+    </div>
+    <div class="user" id="userChip"><span id="userName"></span><button id="logoutBtn" type="button">Sign out</button></div>
+  </div>
+
+  <div class="steps" id="steps"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <!-- sign in -->
+  <section class="view card" id="v-signin">
+    <div class="eyebrow">Welcome</div>
+    <h2>Sign in to continue</h2>
+    <p class="sub" id="signinSub">Use your account to continue.</p>
+    <form id="pwForm" style="display:none" autocomplete="on">
+      <div class="field"><label for="uid">User ID</label>
+        <input class="input" id="uid" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></div>
+      <div class="field"><label for="pwd">Password</label>
+        <input class="input" id="pwd" name="password" type="password" autocomplete="current-password"></div>
+      <button class="btn primary" type="submit" id="pwBtn" style="width:100%">Sign in</button>
+    </form>
+    <div class="signin-box">
+      <div id="gbtn"></div>
+      <div class="devnote" id="devNote"></div>
+    </div>
+    <div class="banner err" id="signinErr"></div>
+  </section>
+
+  <!-- branch -->
+  <section class="view card" id="v-branch">
+    <div class="eyebrow">Step 1 of 5</div>
+    <h2>Which branch?</h2>
+    <p class="sub">The branch decides which insurers and workshop details are used.</p>
+    <div class="tiles" id="branchTiles"></div>
+  </section>
+
+  <!-- insurer -->
+  <section class="view card" id="v-insurer">
+    <div class="eyebrow">Step 2 of 5 · <span id="insBranch"></span></div>
+    <h2>Insurance company</h2>
+    <p class="sub">Claim forms set up for this branch.</p>
+    <div class="tiles" id="insurerTiles"></div>
+    <div class="actions"><button class="btn ghost" data-back="branch" type="button">Back</button></div>
+  </section>
+
+  <!-- upload -->
+  <section class="view card" id="v-upload">
+    <div class="eyebrow">Step 3 of 5 · <span class="ctx"></span></div>
+    <h2>Customer documents</h2>
+    <p class="sub">Upload the customer's combined PDF.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept="application/pdf,.pdf">
+      <div class="big"><svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M12 16V4m0 0-4 4m4-4 4 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <b>Tap to choose the PDF</b>
+      <span>or drop it here</span>
+      <div class="chips"><span class="chip">RC</span><span class="chip">Insurance</span><span class="chip">Driving licence</span><span class="chip">Aadhaar</span><span class="chip">PAN</span></div>
+      <div class="fileinfo" id="fileInfo"></div>
+    </label>
+    <div class="actions">
+      <button class="btn ghost" data-back="insurer" type="button">Back</button>
+      <button class="btn primary" id="toDetails" type="button" disabled>Continue</button>
+    </div>
+  </section>
+
+  <!-- details -->
+  <section class="view card" id="v-details">
+    <div class="eyebrow">Step 4 of 5 · <span class="ctx"></span></div>
+    <h2>Claim details</h2>
+    <p class="sub">Everything else is read from the documents.</p>
+
+    <div class="field">
+      <label>Claim type</label>
+      <div class="seg" id="modeSeg">
+        <button type="button" data-v="cashless">Cashless</button>
+        <button type="button" data-v="non_cashless">Non-Cashless</button>
+      </div>
+    </div>
+
+    <div class="row2">
+      <div class="field"><label for="date">Date of accident</label><input class="input" type="date" id="date"></div>
+      <div class="field"><label for="time">Time of accident</label><input class="input" type="time" id="time"></div>
+    </div>
+    <div class="hint ok" id="dtMsg"></div>
+
+    <div class="field">
+      <label for="place">Place of accident <span class="count" id="placeCount"></span></label>
+      <input class="input" type="text" id="place" autocomplete="off">
+      <div class="hint" id="placeHint"></div>
+    </div>
+
+    <div class="field">
+      <label>Accident type</label>
+      <div class="tiles types" id="typeTiles"></div>
+    </div>
+
+    <div class="field">
+      <label for="estimate">Estimate amount <span class="opt">(optional)</span></label>
+      <input class="input" type="text" id="estimate" inputmode="decimal" autocomplete="off">
+      <div class="hint amt" id="amtMsg"></div>
+    </div>
+
+    <div class="actions">
+      <button class="btn ghost" data-back="upload" type="button">Back</button>
+      <button class="btn primary" id="submitBtn" type="button" disabled>Generate form</button>
+    </div>
+    <div class="banner err" id="detailsErr"></div>
+  </section>
+
+  <!-- progress -->
+  <section class="view card" id="v-progress">
+    <div class="eyebrow">Step 5 of 5 · <span class="ctx"></span></div>
+    <h2>Preparing the claim form</h2>
+    <p class="sub">This usually takes under a minute.</p>
+    <ul class="stages" id="stages">
+      <li data-s="extracting"><span class="dot"></span>Reading the documents</li>
+      <li data-s="mapping"><span class="dot"></span><span id="rulesStage">Applying business rules</span></li>
+      <li data-s="filling"><span class="dot"></span>Filling the claim form</li>
+    </ul>
+    <div class="banner err" id="progErr"></div>
+    <div class="actions" id="progActions" style="display:none"><button class="btn ghost" id="retryBtn" type="button" style="flex:1">Back to details</button></div>
+  </section>
+
+  <!-- review -->
+  <section class="view card" id="v-review">
+    <div class="eyebrow">Quick check</div>
+    <h2>Please confirm these</h2>
+    <p class="sub">Everything else was filled automatically.</p>
+    <div id="reviewList"></div>
+    <div class="actions"><button class="btn primary" id="confirmBtn" type="button">Looks good, generate</button></div>
+    <div class="banner err" id="reviewErr"></div>
+  </section>
+
+  <!-- done -->
+  <section class="view card center" id="v-done">
+    <div class="done-ic"><svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="m5 12.5 4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2>Claim form ready</h2>
+    <p class="sub">Print-ready PDF with all pages filled.</p>
+    <div class="fname" id="outName"></div>
+    <div class="banner info" id="doneWarn"></div>
+    <div class="actions"><a class="btn ok" id="dlBtn" href="#">Download PDF</a></div>
+    <div class="actions"><button class="btn ghost" id="newBtn" type="button" style="flex:1">Start a new claim</button></div>
+  </section>
+
+  <footer id="footer"></footer>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const STEP = { branch: 1, insurer: 2, upload: 3, details: 4, progress: 5, review: 5, done: 5 };
+  const S = { cfg: null, user: null, branch: null, insurer: null, file: null, mode: null, type: null, job: null, poll: null };
+
+  // ---------- sounds (instruction file: success = C-E-G chime, error = low buzz)
+  let actx;
+  const ctx = () => (actx ||= new (window.AudioContext || window.webkitAudioContext)());
+  function chime() {
+    const c = ctx();
+    [261.63, 329.63, 392.0].forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * 0.12;
+      o.type = "sine"; o.frequency.value = f; o.connect(g); g.connect(c.destination);
+      g.gain.setValueAtTime(0.25, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.35); o.start(t); o.stop(t + 0.35);
+    });
+  }
+  function buzz() {
+    const c = ctx(), o = c.createOscillator(), g = c.createGain();
+    o.type = "sawtooth"; o.frequency.value = 120; o.connect(g); g.connect(c.destination);
+    g.gain.setValueAtTime(0.3, c.currentTime); g.gain.exponentialRampToValueAtTime(0.001, c.currentTime + 0.5);
+    o.start(); o.stop(c.currentTime + 0.5);
+  }
+
+  // ---------- api
+  async function api(path, opts = {}) {
+    const r = await fetch(path, { credentials: "same-origin", ...opts });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) {
+      const msg = data.detail || (data.questions ? "Missing: " + data.questions.map(q => q.ask).join(", ") : `Error ${r.status}`);
+      const e = new Error(msg); e.status = r.status; throw e;
+    }
+    return data;
+  }
+
+  // ---------- views
+  function show(name) {
+    $$(".view").forEach(v => v.classList.toggle("on", v.id === "v-" + name));
+    const n = STEP[name] || 0;
+    $("#steps").classList.toggle("on", n > 0);
+    $$("#steps i").forEach((el, i) => { el.className = i + 1 < n ? "done" : i + 1 === n ? "now" : ""; });
+    $$(".ctx").forEach(el => el.textContent = S.branch && S.insurer ? `${S.insurer.display} · ${S.branch.display}` : "");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  $$("[data-back]").forEach(b => b.addEventListener("click", () => show(b.dataset.back)));
+  function banner(id, msg) { const el = $(id); el.textContent = msg || ""; el.classList.toggle("on", !!msg); }
+
+  // ---------- sign in
+  function setUser(u) {
+    S.user = u;
+    $("#userChip").classList.toggle("on", !!u);
+    $("#userName").textContent = u ? u.name : "";
+  }
+  async function onGoogle(resp) {
+    try {
+      const d = await api("/api/auth/google", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                 body: JSON.stringify({ credential: resp.credential }) });
+      setUser(d.user); renderBranches(); show("branch");
+    } catch (e) { banner("#signinErr", e.message); buzz(); }
+  }
+  function initGoogle() {
+    if (!S.cfg.google_client_id) { if (!S.cfg.password_login) $("#devNote").textContent = "Sign-in is not configured."; return; }
+    const go = () => {
+      if (!window.google?.accounts?.id) return setTimeout(go, 150);
+      google.accounts.id.initialize({ client_id: S.cfg.google_client_id, callback: onGoogle, ux_mode: "popup" });
+      google.accounts.id.renderButton($("#gbtn"), { theme: "outline", size: "large", shape: "pill", text: "signin_with", width: 280 });
+    };
+    go();
+  }
+  $("#pwForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    banner("#signinErr", "");
+    const username = $("#uid").value.trim(), password = $("#pwd").value;
+    if (!username || !password) { banner("#signinErr", "Enter your user ID and password."); buzz(); return; }
+    $("#pwBtn").disabled = true;
+    try {
+      const d = await api("/api/auth/password", { method: "POST", headers: { "Content-Type": "application/json" },
+                                                   body: JSON.stringify({ username, password }) });
+      $("#pwd").value = ""; setUser(d.user); renderBranches(); show("branch");
+    } catch (err) { banner("#signinErr", err.message); $("#pwd").value = ""; buzz(); }
+    finally { $("#pwBtn").disabled = false; }
+  });
+  $("#logoutBtn").addEventListener("click", async () => {
+    await api("/api/auth/logout", { method: "POST" }).catch(() => {});
+    if (window.google?.accounts?.id) google.accounts.id.disableAutoSelect();
+    setUser(null); resetClaim(); show("signin");
+  });
+
+  // ---------- branch / insurer
+  const initials = s => s.split(/\s+/).map(w => w[0]).join("").slice(0, 3).toUpperCase();
+  function tile({ ic, svg, title, sub, sel, disabled }) {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tile" + (sel ? " sel" : "") + (disabled ? " disabled" : "");
+    b.innerHTML = `<div class="ic"></div><div><b></b><span></span></div>`;
+    if (svg) b.querySelector(".ic").innerHTML = svg; else b.querySelector(".ic").textContent = ic;
+    b.querySelector("b").textContent = title; b.querySelector("span").textContent = sub || "";
+    if (disabled) b.disabled = true;
+    return b;
+  }
+  function renderBranches() {
+    const box = $("#branchTiles"); box.innerHTML = "";
+    S.cfg.branches.forEach(br => {
+      const n = br.insurers.length;
+      const t = tile({ ic: br.file_code, title: br.display, sub: `${br.address}\n${n ? n + " insurer form" + (n > 1 ? "s" : "") : "No insurer forms yet"}`.split("\n").join(" · "),
+                       sel: S.branch?.id === br.id });
+      t.addEventListener("click", () => { S.branch = br; S.insurer = null; renderInsurers(); show("insurer"); });
+      box.appendChild(t);
+    });
+  }
+  function renderInsurers() {
+    $("#insBranch").textContent = S.branch.display;
+    const box = $("#insurerTiles"); box.innerHTML = "";
+    if (!S.branch.insurers.length) {
+      const d = document.createElement("div"); d.className = "empty";
+      d.textContent = `No insurer claim forms are set up for ${S.branch.display} yet.`;
+      box.appendChild(d); return;
+    }
+    S.branch.insurers.forEach(ins => {
+      const t = tile({ ic: initials(ins.display), title: ins.display, sub: "Motor claim form", sel: S.insurer?.id === ins.id });
+      t.addEventListener("click", () => { S.insurer = ins; setupPlaceLimit(); show("upload"); });
+      box.appendChild(t);
+    });
+  }
+
+  // ---------- upload
+  const fileInput = $("#file"), drop = $("#drop");
+  function setFile(f) {
+    if (!f) return;
+    if (!/\.pdf$/i.test(f.name) && f.type !== "application/pdf") { $("#fileInfo").textContent = ""; buzz(); alert("Please choose a PDF file."); return; }
+    S.file = f; drop.classList.add("has");
+    $("#fileInfo").textContent = `${f.name} · ${(f.size / 1048576).toFixed(1)} MB`;
+    $("#toDetails").disabled = false;
+  }
+  fileInput.addEventListener("change", () => setFile(fileInput.files[0]));
+  ["dragenter", "dragover"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add("over"); }));
+  ["dragleave", "drop"].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove("over"); }));
+  drop.addEventListener("drop", e => setFile(e.dataTransfer.files[0]));
+  $("#toDetails").addEventListener("click", () => show("details"));
+
+  // ---------- details
+  $$("#modeSeg button").forEach(b => b.addEventListener("click", () => {
+    S.mode = b.dataset.v; $$("#modeSeg button").forEach(x => x.classList.toggle("sel", x === b)); validate();
+  }));
+  function renderTypes() {
+    const box = $("#typeTiles"); box.innerHTML = "";
+    const sv = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+    const icons = {
+      stone_hit: sv('<path d="M6 15.5c-1.6-2.9.4-7 4.2-7.9 3.4-.8 7.2.9 7.8 4.3.5 3-2 5.6-5.7 5.9-2.7.2-5.1-.5-6.3-2.3Z"/><path d="M3 6h3M2.5 9.5H5"/>'),
+      tree_branch_moving: sv('<path d="M4 20c4-1 7-4 9-9"/><path d="M13 11c3 0 6-2 7-6-4 0-6.5 2-7 6Z"/><path d="M8.5 16.5c-2.5-.3-4-2-4.5-4.5 2.5 0 4.2 1.6 4.5 4.5Z"/><path d="M16 17h5m-2-2 2 2-2 2"/>'),
+      tree_branch_parked: sv('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M10 16V8h3a2.5 2.5 0 0 1 0 5h-3"/>'),
+    };
+    S.cfg.accident_types.forEach(t => {
+      const el = tile({ svg: icons[t.id], title: `${t.label} · ${t.state === "moving" ? "moving vehicle" : "parked vehicle"}`,
+                        sub: t.description, sel: S.type === t.id });
+      el.addEventListener("click", () => { S.type = t.id; renderTypes(); validate(); });
+      box.appendChild(el);
+    });
+  }
+  function fmtDate(v) { if (!v) return ""; const [y, m, d] = v.split("-"); return `${+d} ${MONTHS[+m - 1]} ${y}`; }
+  function fmtTime(v) { if (!v) return ""; const [h, m] = v.split(":").map(Number); return `${h % 12 || 12}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; }
+  function dtMsg() {
+    const d = $("#date").value, t = $("#time").value;
+    $("#dtMsg").textContent = d && t ? `Accident on ${fmtDate(d)} at ${fmtTime(t)}` : "";
+  }
+  let placeMax = null;
+  function setupPlaceLimit() {
+    placeMax = S.cfg.field_limits?.[S.insurer.form_id]?.accident_place || null;
+    const p = $("#place");
+    if (placeMax) p.maxLength = placeMax; else p.removeAttribute("maxlength");
+    p.value = p.value.slice(0, placeMax || undefined); placeCount();
+  }
+  function placeCount() {
+    const n = $("#place").value.length, c = $("#placeCount");
+    c.textContent = placeMax ? `${n}/${placeMax}` : "";
+    c.classList.toggle("full", !!placeMax && n >= placeMax);
+    $("#placeHint").textContent = placeMax && n >= placeMax ? "That's the most this form's place line can print." : "";
+  }
+  function amtMsg() {
+    const raw = $("#estimate").value.replace(/,/g, "").trim();
+    $("#amtMsg").textContent = raw && !isNaN(raw) && +raw > 0 ? `INR ${(+raw).toLocaleString("en-IN")}` : "";
+  }
+  function validate() {
+    const ok = S.mode && $("#date").value && $("#time").value && $("#place").value.trim() && S.type;
+    $("#submitBtn").disabled = !ok; return ok;
+  }
+  $("#date").max = new Date().toISOString().slice(0, 10);
+  ["date", "time"].forEach(id => $("#" + id).addEventListener("input", () => { dtMsg(); validate(); }));
+  $("#place").addEventListener("input", () => { placeCount(); validate(); });
+  $("#estimate").addEventListener("input", amtMsg);
+
+  // ---------- submit + progress
+  $("#submitBtn").addEventListener("click", async () => {
+    if (!validate()) return;
+    banner("#detailsErr", "");
+    const fd = new FormData();
+    fd.append("file", S.file);
+    fd.append("branch", S.branch.id); fd.append("insurer", S.insurer.id);
+    fd.append("claim_mode", S.mode); fd.append("accident_date", $("#date").value); fd.append("accident_time", $("#time").value);
+    fd.append("accident_place", $("#place").value.trim()); fd.append("accident_type", S.type);
+    fd.append("estimate_amount", $("#estimate").value.replace(/,/g, "").trim());
+    $("#submitBtn").disabled = true;
+    try {
+      const d = await api("/api/claims", { method: "POST", body: fd });
+      S.job = d.job_id; startProgress();
+    } catch (e) {
+      banner("#detailsErr", e.message); buzz(); validate();
+      if (e.status === 401) { setUser(null); show("signin"); }
+    }
+  });
+  function stageUI(stage) {
+    const order = ["extracting", "mapping", "filling"];
+    const idx = stage === "review" ? 2 : stage === "ready" ? 3 : order.indexOf(stage);
+    $$("#stages li").forEach((li, i) => li.className = i < idx ? "done" : i === idx ? "now" : "");
+  }
+  function startProgress() {
+    banner("#progErr", ""); $("#progActions").style.display = "none"; stageUI("extracting"); show("progress");
+    clearInterval(S.poll);
+    S.poll = setInterval(async () => {
+      try {
+        const j = await api(`/api/claims/${S.job}`);
+        stageUI(j.stage);
+        if (j.stage === "review") { clearInterval(S.poll); renderReview(j); show("review"); }
+        else if (j.stage === "ready") { clearInterval(S.poll); done(j); }
+        else if (j.stage === "error") { clearInterval(S.poll); banner("#progErr", j.message); $("#progActions").style.display = "flex"; buzz(); }
+      } catch (e) { clearInterval(S.poll); banner("#progErr", e.message); $("#progActions").style.display = "flex"; buzz(); }
+    }, 1500);
+  }
+  $("#retryBtn").addEventListener("click", () => { validate(); show("details"); });
+
+  // ---------- review
+  function renderReview(j) {
+    banner("#reviewErr", j.message && j.message.startsWith("Please correct") ? j.message : "");
+    const box = $("#reviewList"); box.innerHTML = "";
+    j.review.forEach(it => {
+      const d = document.createElement("div"); d.className = "rv";
+      d.innerHTML = `<b></b><ul></ul><input class="input">`;
+      d.querySelector("b").textContent = it.label;
+      it.reasons.forEach(r => { const li = document.createElement("li"); li.textContent = r; d.querySelector("ul").appendChild(li); });
+      const inp = d.querySelector("input");
+      inp.type = it.input === "date" ? "date" : "text"; inp.value = it.value ?? ""; inp.dataset.field = it.field;
+      if (it.max_chars) { inp.maxLength = it.max_chars; inp.value = String(inp.value).slice(0, it.max_chars); }
+      box.appendChild(d);
+    });
+  }
+  $("#confirmBtn").addEventListener("click", async () => {
+    const edits = {}; $$("#reviewList input").forEach(i => edits[i.dataset.field] = i.value.trim());
+    try { await api(`/api/claims/${S.job}/finalize`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ edits }) }); startProgress(); stageUI("filling"); }
+    catch (e) { banner("#reviewErr", e.message); buzz(); }
+  });
+
+  // ---------- done
+  function done(j) {
+    $("#outName").textContent = j.file_name;
+    const a = $("#dlBtn"); a.href = `/api/claims/${S.job}/pdf`; a.setAttribute("download", j.file_name);
+    banner("#doneWarn", (j.warnings || []).length ? "Printed smaller than usual: " + j.warnings.map(w => w.split(":")[0]).join(", ") : "");
+    show("done"); chime();
+  }
+  function resetClaim() {
+    Object.assign(S, { branch: null, insurer: null, file: null, mode: null, type: null, job: null });
+    fileInput.value = ""; drop.classList.remove("has"); $("#fileInfo").textContent = ""; $("#toDetails").disabled = true;
+    ["date", "time", "place", "estimate"].forEach(id => $("#" + id).value = "");
+    $$("#modeSeg button").forEach(b => b.classList.remove("sel")); dtMsg(); amtMsg(); renderTypes(); validate();
+  }
+  $("#newBtn").addEventListener("click", () => { resetClaim(); renderBranches(); show("branch"); });
+
+  // ---------- boot
+  (async () => {
+    S.cfg = await api("/api/config");
+    const client = S.cfg.client?.name || "Claim Forms";
+    $("#brandName").textContent = client; document.title = `${client} · Claim Forms`;
+    $("#rulesStage").textContent = `Applying ${client} rules`;
+    $("#footer").textContent = [client, ...S.cfg.branches.map(b => b.display)].join(" · ");
+    $("#pwForm").style.display = S.cfg.password_login ? "block" : "none";
+    if (S.cfg.dev_fixture) $("#devNote").textContent = "Test mode: only the stored sample PDF can be processed.";
+    initGoogle(); renderTypes();
+    const me = await api("/api/me");
+    if (me.user) { setUser(me.user); renderBranches(); show("branch"); } else show("signin");
+  })().catch(e => { document.body.insertAdjacentHTML("beforeend", `<p style="text-align:center;color:#c53030">Could not start: ${e.message}</p>`); });
+})();
+</script>
+</body>
+</html>

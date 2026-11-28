@@ -1,0 +1,10 @@
+# Keep line endings normalised for code, but never touch files whose exact bytes are checked at runtime.
+* text=auto
+
+# The ontology verifies the instruction file by sha256 - must stay byte-identical on every machine.
+instructions/** -text
+
+# Templates are verified by sha256 too; binaries are never converted.
+*.pdf binary
+*.png binary
+*.jpg binary
