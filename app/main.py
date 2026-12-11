@@ -143,12 +143,22 @@ async def me(request: Request):
 
 # ------------------------------------------------------------------ config for the UI
 def _field_char_limit(definition: dict, field: str, min_size: float) -> int | None:
-    """Characters that fit the narrowest single-line spot printing this field (at the minimum font size)."""
+    """Characters that fit the narrowest single-line spot printing this field (at the minimum font size).
+    Spots marked shorten_to (small boxes that print only the part before the first comma) don't set the limit."""
     widths = [a["rect"][2] - a["rect"][0] for a in definition["anchors"]
-              if a["kind"] == "text" and field in fr.paths_in(a.get("value"))]
+              if a["kind"] == "text" and field in fr.paths_in(a.get("value")) and not a.get("shorten_to")]
+    schema = definition.get("data_schema") or {}
+    node, defs = schema, schema.get("$defs", {})
+    for part in field.split("."):                     # the data model's own maxLength also caps the input
+        node = (node.get("properties") or {}).get(part) or {}
+        ref = node.get("$ref") or next((x["$ref"] for x in node.get("anyOf", []) if "$ref" in x), None)
+        if ref:
+            node = defs.get(ref.split("/")[-1], {})
+    model_max = node.get("maxLength") or next((x.get("maxLength") for x in node.get("anyOf", []) if x.get("maxLength")), None)
     if not widths:
-        return None
-    return int(min(widths) // fr.text_width("N", min_size))
+        return model_max
+    fit = int(min(widths) // fr.text_width("N", min_size))
+    return min(fit, model_max) if model_max else fit
 
 
 @app.get("/api/config")
@@ -167,9 +177,11 @@ async def config():
         "dev_fixture": bool(FIXTURE),
         "branches": onto.branch_catalog(ont),
         "accident_types": [{"id": k, "label": {"stone_hit": "Stone hit", "tree_branch_moving": "Tree branch",
-                                               "tree_branch_parked": "Tree branch"}[k],
-                            "state": v["vehicle_state"], "description": v["description"]}
+                                               "tree_branch_parked": "Tree branch", "other": "Other"}.get(k, k),
+                            "state": v["vehicle_state"], "description": v["description"], "manual": bool(v.get("manual"))}
                            for k, v in ont["accident_types"].items()],
+        "accident_description_max": next((q.get("max_length") for q in ont["intake"]["questions"]
+                                          if q["id"] == "accident_description"), 300),
         "field_limits": limits,
         "output_example": ont["output"]["example"],
     }
@@ -301,7 +313,8 @@ def _finish(job_id: str, ont: dict, mapped: dict, edits: dict | None, user: dict
 @app.post("/api/claims")
 async def create_claim(request: Request, file: UploadFile = File(...), branch: str = Form(""), insurer: str = Form(""),
                        claim_mode: str = Form(""), accident_date: str = Form(""), accident_time: str = Form(""),
-                       accident_place: str = Form(""), accident_type: str = Form(""), estimate_amount: str = Form("")):
+                       accident_place: str = Form(""), accident_type: str = Form(""), estimate_amount: str = Form(""),
+                       accident_description: str = Form(""), vehicle_state: str = Form("")):
     user = _user(request)
     _cleanup_jobs()
     pdf = await file.read()
@@ -311,7 +324,8 @@ async def create_claim(request: Request, file: UploadFile = File(...), branch: s
         raise HTTPException(400, "Please upload a PDF file")
     intake = {"branch": branch, "insurer": insurer, "claim_mode": claim_mode, "accident_date": accident_date,
               "accident_time": accident_time, "accident_place": accident_place, "accident_type": accident_type,
-              "estimate_amount": estimate_amount}
+              "estimate_amount": estimate_amount,
+              "accident_description": accident_description, "vehicle_state": vehicle_state}
     ont = onto.load()
     parsed = onto.parse_intake(ont, intake)
     if parsed["questions_to_ask"]:

@@ -82,6 +82,12 @@ FORMATTERS = {
     "inr": _inr,
     "inr_words": _inr_words,
     "yes_no": lambda v: "YES" if v else "NO",
+    # added for New India (see form_schemas/new_india_assurance/...): printed "20" year stubs, AM/PM tokens, table years
+    "time_hm_12h": lambda v: f"{(_t(v).hour % 12) or 12:02d}:{_t(v).minute:02d}",
+    "date_dm_slash": lambda v: _d(v).strftime("%d/%m/"),
+    "year_yy": lambda v: _d(v).strftime("%y"),
+    "year": lambda v: str(v)[:4],
+    "month_name": lambda v: MONTHS[_d(v).month - 1],
 }
 
 PLACEHOLDER = re.compile(r"\{([^}|]+)(?:\|([a-z_0-9]+))?\}")

@@ -8,7 +8,7 @@ Layering
 
 Field types drive normalisation in normalize.py.
 """
-CATALOG_VERSION = "1.1.0"   # 1.1: idv, FC number, tax receipt, ontology-required facts
+CATALOG_VERSION = "1.2.0"   # 1.1: idv, FC number, tax receipt, ontology-required facts; 1.2: weights, badge no, permit type (New India)
 
 # key: (field_type, description shown to the model)
 DOC_TYPES: dict[str, dict] = {
@@ -35,6 +35,8 @@ DOC_TYPES: dict[str, dict] = {
             "seating_capacity": ("integer", "Seating capacity (in all)"),
             "mfg_month_year": ("month_year", "Month-Year of manufacture"),
             "cubic_capacity": ("integer", "Cubic capacity (cc)"),
+            "unladen_weight": ("integer", "Unladen weight in kg (from the Unladen / Laden / Gross weight row)"),
+            "laden_weight": ("integer", "Laden / gross vehicle weight in kg (from the Unladen / Laden / Gross weight row)"),
             "financier_name": ("text", "Financier / hypothecation name; status 'blank' if the label is printed with no value"),
             "registration_authority": ("text", "Registration authority / RTO"),
         },
@@ -81,6 +83,7 @@ DOC_TYPES: dict[str, dict] = {
             "address": ("address", "Holder address, all lines"),
             "vehicle_classes": ("text", "Authorised vehicle classes with their dates, e.g. 'LMV 05-02-2015; MCWG 05-02-2015'"),
             "badge_date": ("date", "Badge date (transport badge)"),
+            "badge_number": ("text", "Badge number (transport badge), only if a badge number is printed"),
             "issuing_authority": ("text", "Issuing authority / RTO"),
         },
     },
@@ -124,6 +127,7 @@ DOC_TYPES: dict[str, dict] = {
         "title": "Transport permit (e.g. contract carriage / motor cab permit)",
         "fields": {
             "permit_number": ("text", "Permit No"),
+            "permit_type": ("text", "Type / category of permit, e.g. Contract Carriage, Goods Carriage, Tourist"),
             "holder_name": ("name", "Name of the permit holder"),
             "relation_name": ("name", "Father's/Husband's name"),
             "address": ("address", "Permanent address"),
@@ -205,6 +209,15 @@ FACTS: dict[str, dict] = {
     "vehicle.mfg_year": {"type": "month_year", "sources": [("vehicle_rc", "mfg_month_year")]},
     "licence.date_of_birth": {"type": "date", "sources": [("driving_licence", "date_of_birth")]},
     "person.aadhaar_last4": {"type": "last4", "sources": [("aadhaar_card", "aadhaar_last4")]},
+    # 1.2 (New India claim form)
+    "vehicle.cubic_capacity": {"type": "integer", "sources": [("vehicle_rc", "cubic_capacity"), ("insurance_policy_schedule", "cubic_capacity")]},
+    "vehicle.seating_capacity": {"type": "integer", "sources": [("vehicle_rc", "seating_capacity"), ("vehicle_permit", "seating_capacity")]},
+    "vehicle.unladen_weight": {"type": "integer", "sources": [("vehicle_rc", "unladen_weight")]},
+    "vehicle.laden_weight": {"type": "integer", "sources": [("vehicle_rc", "laden_weight")]},
+    "licence.badge_number": {"type": "text", "sources": [("driving_licence", "badge_number")]},
+    "licence.vehicle_classes": {"type": "text", "sources": [("driving_licence", "vehicle_classes")]},
+    "licence.issuing_authority": {"type": "text", "sources": [("driving_licence", "issuing_authority")]},
+    "permit.type": {"type": "text", "sources": [("vehicle_permit", "permit_type")]},
 }
 
 

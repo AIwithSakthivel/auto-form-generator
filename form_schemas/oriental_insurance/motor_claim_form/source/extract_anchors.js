@@ -104,7 +104,7 @@
   add('accident.time',             { kind: 'comb', value: '{accident.time|time_hhmm_12h}', guide: 'HHMM', label: 'Time of Accident/Loss (12h)' });
   add('accident.time#am',          { kind: 'mark', when: { path: 'accident.time', op: 'am' }, label: 'am (circle)' });
   add('accident.time#pm',          { kind: 'mark', when: { path: 'accident.time', op: 'pm' }, label: 'pm (circle)' });
-  add('accident.place',            { kind: 'text', value: '{accident.place|upper}', label: 'Place of Accident/Loss' });
+  add('accident.place',            { kind: 'text', value: '{accident.place|upper}', shorten_to: 'before_comma', label: 'Place of Accident/Loss' });
   add('accident.narration',        { kind: 'multiline', value: '{accident.narration|upper}', label: 'Narration of cause of Accident/Loss' });
   add('accident.purpose_of_use',   { kind: 'text', value: '{accident.purpose_of_use|upper}', label: 'Purpose of use of vehicle at the time of Accident/Loss' });
   add('accident.goods_carried',    { kind: 'text', value: '{accident.goods_carried|upper}', label: 'Nature and weight of goods carried (for Goods Carrying Vehicle)' });
@@ -243,7 +243,7 @@
     if (g.baseline !== undefined && (b.kind === 'text' || b.kind === 'comb')) a.baseline = g.baseline;
     if (g.cells) { a.cells = g.cells; a.max_chars = g.max_chars; }
     if (g.label_rect) a.label_rect = g.label_rect;
-    ['value', 'fallback', 'when', 'guide', 'flow_group', 'flow_order', 'filled_by', 'note', 'image_height_mm'].forEach(function (k) { if (b[k] !== undefined) a[k] = b[k]; });
+    ['value', 'fallback', 'when', 'guide', 'flow_group', 'flow_order', 'filled_by', 'note', 'image_height_mm', 'shorten_to'].forEach(function (k) { if (b[k] !== undefined) a[k] = b[k]; });
     var h = HINTS[b.kind]; Object.keys(h).forEach(function (k) { a[k] = h[k]; });
     if (b.align) a.align = b.align;
     if (b.guide) a.clear_guide = true;   // white-out the printed D/M/Y/H guide letters in a cell before writing its character

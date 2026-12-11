@@ -30,6 +30,18 @@ def _draw_centered(c, text, x0, x1, base_y, size):
     c.drawString(x0 + max(0.0, (x1 - x0 - w) / 2), base_y, text)
 
 
+def _draw_aligned(c, text, geom, H, size):
+    """Single line on a field's baseline: right-aligned when the anchor says so (text written up to a printed stub
+    such as "20"), otherwise centred (ontology render_policy.text_align)."""
+    x0, _, x1, _ = geom["rect"]
+    base = H - geom["baseline"]
+    c.setFont(FONT, size)
+    if geom.get("align") == "right":
+        c.drawRightString(x1 - 1, base, text)
+    else:
+        _draw_centered(c, text, x0, x1, base, size)
+
+
 def _draw_comb(c, H, chars: str, geom: dict, size: float):
     cells = geom["cells"]
     start = len(cells) - len(chars) if geom.get("align") == "right" else 0
@@ -92,6 +104,12 @@ def _draw_item(c, H, item: dict, warnings: list):
         for line, g in zip(val, geom):
             if line:
                 _draw_comb(c, H, line, g, size)
+    elif kind == "text_flow":
+        for line, g in zip(val, geom):
+            if line:
+                _draw_aligned(c, line, g, H, size)
+    elif kind == "text" and geom.get("align") == "right":
+        _draw_aligned(c, val, geom, H, size)
     elif kind == "comb" and render.get("mode") == "one_char_per_cell":
         _draw_comb(c, H, val, geom, size)
     elif kind in ("comb", "text"):          # continuous text (also comb overflow) - centred on the field's baseline

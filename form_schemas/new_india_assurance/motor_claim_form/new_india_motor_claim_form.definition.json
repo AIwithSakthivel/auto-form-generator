@@ -1,0 +1,3927 @@
+{
+  "$schema": "../../_spec/form_definition.schema.json",
+  "form_id": "new_india_assurance.motor_claim_form",
+  "form_version": "1.0.0",
+  "vendor": "The New India Assurance Company Ltd.",
+  "title": "Motor claim packet, D.O. Tiruvannamalai (claim intimation letter, motor own damage claim form 2 pp, repairers' settlement intimation voucher, satisfaction voucher AC-10)",
+  "sections": {
+    "template": "Blank PDF this definition is bound to (filler must verify sha256).",
+    "data_schema": "JSON Schema of the claim data (mirrors models.py:NewIndiaMotorClaimForm). Hand-maintained; preserved by the build.",
+    "kvp_mapping": "Mapping layer: which reconciled document facts (kvp_pipeline) fill which data_schema field, via which transform. Hand-maintained; preserved by the build.",
+    "rendering": "Coordinate system and fill rules shared by all anchors. Generated.",
+    "anchors": "Every fillable spot: page, geometry, and which data value goes there. Generated."
+  },
+  "template": {
+    "path": "document_templates/new_india_assurance_motor_claim_form_print.pdf",
+    "sha256": "0f958ebf79221ec6cb5c760b29bb27b82ee344cb8fe5dbf68634d5ad8dc46c6d",
+    "page_count": 5,
+    "source": "source/template.html",
+    "scan": "document_templates/new_india_2026.pdf"
+  },
+  "data_model": "models.py:NewIndiaMotorClaimForm",
+  "data_schema": {
+    "description": "New India Assurance - motor claim packet, D.O. Tiruvannamalai (intimation letter p1, OD claim form p2-3, repairers' settlement voucher p4, AC-10 satisfaction voucher p5). Mirrors models.py (python models.py prints it). All leaves optional; presentation lives in the anchors.",
+    "$defs": {
+      "Accident": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "24h in data; printed as 12h + AM/PM mark",
+            "title": "Time"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Place"
+          },
+          "pincode": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{6}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pincode"
+          },
+          "narration": {
+            "anyOf": [
+              {
+                "maxLength": 600,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Brief particulars of the accident",
+            "title": "Narration"
+          },
+          "purpose_of_use": {
+            "anyOf": [
+              {
+                "maxLength": 45,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Purpose Of Use"
+          },
+          "occupants_count": {
+            "anyOf": [
+              {
+                "maximum": 99,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total No. of persons travelled",
+            "title": "Occupants Count"
+          },
+          "other_vehicle_number": {
+            "anyOf": [
+              {
+                "maxLength": 15,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Other Vehicle Number"
+          },
+          "vehicle_at_spot": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "VEHILCE IS STILL AT THE SPOT - PL. ARRANGE SPOT SURVEY : YES / NO",
+            "title": "Vehicle At Spot"
+          },
+          "spot_survey_at": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Spot Survey At"
+          },
+          "police": {
+            "$ref": "#/$defs/PoliceReport"
+          }
+        },
+        "title": "Accident",
+        "type": "object"
+      },
+      "BankDetails": {
+        "additionalProperties": false,
+        "description": "Repairer's bank account for ECS (p4). Filled for cashless claims only.",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "maxLength": 60,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Branch"
+          },
+          "account_number": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Account Number"
+          },
+          "ifsc": {
+            "anyOf": [
+              {
+                "pattern": "^[A-Z]{4}0[A-Z0-9]{6}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Ifsc"
+          }
+        },
+        "title": "BankDetails",
+        "type": "object"
+      },
+      "Commercial": {
+        "additionalProperties": false,
+        "properties": {
+          "goods_weight": {
+            "anyOf": [
+              {
+                "maxLength": 12,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Weight of goods carried (or) Empty, kg",
+            "title": "Goods Weight"
+          },
+          "goods_type": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Goods Type"
+          },
+          "public_liability_required": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Public Liability Required"
+          }
+        },
+        "title": "Commercial",
+        "type": "object"
+      },
+      "Damage": {
+        "additionalProperties": false,
+        "properties": {
+          "inspection_place": {
+            "anyOf": [
+              {
+                "maxLength": 110,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "When & where the damaged vehicle can be inspected",
+            "title": "Inspection Place"
+          },
+          "repairer_phone": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{10,12}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Repairer Phone"
+          },
+          "nature": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Nature"
+          },
+          "estimated_cost": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Approximate estimated cost of repairs, INR",
+            "title": "Estimated Cost"
+          }
+        },
+        "title": "Damage",
+        "type": "object"
+      },
+      "Declaration": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 24,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Place"
+          }
+        },
+        "title": "Declaration",
+        "type": "object"
+      },
+      "Driver": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 35,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "age": {
+            "anyOf": [
+              {
+                "maximum": 99,
+                "minimum": 16,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Age at the time of accident",
+            "title": "Age"
+          },
+          "relationship": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/DriverRelationship"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "license_number": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "License Number"
+          },
+          "badge_number": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Badge Number"
+          },
+          "vehicle_classes": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Types of vehicles authorised to drive, e.g. LMV, MCWG",
+            "title": "Vehicle Classes"
+          },
+          "issuing_authority": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Issuing Authority"
+          },
+          "license_expiry": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "License Expiry"
+          },
+          "authorities": {
+            "description": "Original issuing and subsequent renewing authorities, chronological",
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 4,
+            "title": "Authorities",
+            "type": "array"
+          },
+          "licence_suspended": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Answer written in a box",
+            "title": "Licence Suspended",
+            "x-yes-no": true
+          },
+          "suspension_reason": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Suspension Reason"
+          }
+        },
+        "title": "Driver",
+        "type": "object"
+      },
+      "DriverRelationship": {
+        "enum": [
+          "self",
+          "paid_driver",
+          "relation",
+          "friend"
+        ],
+        "title": "DriverRelationship",
+        "type": "string"
+      },
+      "Insured": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "address": {
+            "anyOf": [
+              {
+                "maxLength": 150,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Address without pincode; wraps over 3 lines (p1) / 2 lines (p2)",
+            "title": "Address"
+          },
+          "pincode": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{6}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Pincode"
+          },
+          "mobile": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{10}$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "10-digit Indian mobile number, no +91 prefix",
+            "title": "Mobile"
+          }
+        },
+        "title": "Insured",
+        "type": "object"
+      },
+      "InsurerOffice": {
+        "additionalProperties": false,
+        "description": "The insurer office the claim goes to (p1 'To ... RO / DO / BO'); comes from the client ontology.",
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "maxLength": 80,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Name"
+          },
+          "lines": {
+            "items": {
+              "type": "string"
+            },
+            "maxItems": 3,
+            "title": "Lines",
+            "type": "array"
+          }
+        },
+        "title": "InsurerOffice",
+        "type": "object"
+      },
+      "Intimation": {
+        "additionalProperties": false,
+        "properties": {
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Claim intimation date; falls back to declaration.date",
+            "title": "Date"
+          },
+          "time": {
+            "anyOf": [
+              {
+                "format": "time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Time"
+          }
+        },
+        "title": "Intimation",
+        "type": "object"
+      },
+      "OfficeUse": {
+        "additionalProperties": false,
+        "description": "Filled by the insurer (p1 'FOR OFFICE USE ONLY', claim / HUB file number on p2, p4, p5).",
+        "properties": {
+          "claim_number": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Claim Number"
+          },
+          "received_on": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Received On"
+          },
+          "received_at": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Received At"
+          },
+          "claim_form_issued_by": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Claim Form Issued By"
+          },
+          "claim_form_issued_on": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Claim Form Issued On"
+          },
+          "surveyor_name": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Surveyor Name"
+          }
+        },
+        "title": "OfficeUse",
+        "type": "object"
+      },
+      "OtherPolicy": {
+        "additionalProperties": false,
+        "description": "'Details of other Insurance Policy for this vehicle, If any'.",
+        "properties": {
+          "number": {
+            "anyOf": [
+              {
+                "maxLength": 38,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Number"
+          },
+          "period": {
+            "anyOf": [
+              {
+                "maxLength": 38,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period"
+          },
+          "insurer": {
+            "anyOf": [
+              {
+                "maxLength": 90,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Insurer"
+          }
+        },
+        "title": "OtherPolicy",
+        "type": "object"
+      },
+      "PoliceReport": {
+        "additionalProperties": false,
+        "properties": {
+          "reported": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "MATTER REPORTED TO POLICE : YES / NO",
+            "title": "Reported"
+          },
+          "station": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Station"
+          },
+          "fir_number": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fir Number"
+          },
+          "fir_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Fir Date"
+          },
+          "charges": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Charges u/s (sections)",
+            "title": "Charges"
+          },
+          "complainant": {
+            "anyOf": [
+              {
+                "maxLength": 45,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Name of the complainant who lodged the FIR",
+            "title": "Complainant"
+          },
+          "no_fir_reason": {
+            "anyOf": [
+              {
+                "maxLength": 70,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "No Fir Reason"
+          }
+        },
+        "title": "PoliceReport",
+        "type": "object"
+      },
+      "Policy": {
+        "additionalProperties": false,
+        "properties": {
+          "number": {
+            "anyOf": [
+              {
+                "maxLength": 30,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Policy / CN No. exactly as on the policy",
+            "title": "Number"
+          },
+          "period_from": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period From"
+          },
+          "period_to": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Period To"
+          },
+          "idv": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "IDV - Insured Declared Value, INR",
+            "title": "Idv"
+          }
+        },
+        "title": "Policy",
+        "type": "object"
+      },
+      "PrivateVehicle": {
+        "additionalProperties": false,
+        "properties": {
+          "occupants_carried": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Occupants Carried"
+          },
+          "occupants_injured": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Occupants Injured"
+          }
+        },
+        "title": "PrivateVehicle",
+        "type": "object"
+      },
+      "RepairVoucher": {
+        "additionalProperties": false,
+        "description": "p4 Repairers' settlement intimation voucher (completed by the repairer at settlement).",
+        "properties": {
+          "repairer_name": {
+            "anyOf": [
+              {
+                "maxLength": 45,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Repairer Name"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "sum received, INR",
+            "title": "Amount"
+          },
+          "satisfaction_date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Satisfaction Date"
+          },
+          "total_liability": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Total amount of insurer's liability, INR",
+            "title": "Total Liability"
+          },
+          "place": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Place"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Date"
+          }
+        },
+        "title": "RepairVoucher",
+        "type": "object"
+      },
+      "SatisfactionVoucher": {
+        "additionalProperties": false,
+        "description": "p5 Form No. AC-10, signed by the insured after repairs.",
+        "properties": {
+          "amount": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "payment of Rs., INR",
+            "title": "Amount"
+          },
+          "date": {
+            "anyOf": [
+              {
+                "format": "date",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "'Dated this ... day of ... 20..'",
+            "title": "Date"
+          }
+        },
+        "title": "SatisfactionVoucher",
+        "type": "object"
+      },
+      "Signatures": {
+        "additionalProperties": false,
+        "properties": {
+          "insured_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Insured Image"
+          },
+          "repairer_image": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Repairer Image"
+          }
+        },
+        "title": "Signatures",
+        "type": "object"
+      },
+      "ThirdParty": {
+        "additionalProperties": false,
+        "properties": {
+          "injured_count": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Injured Count"
+          },
+          "death_count": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Death Count"
+          },
+          "workman_injured": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Workman Injured"
+          },
+          "workman_injured_count": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Workman Injured Count"
+          },
+          "workman_death_count": {
+            "anyOf": [
+              {
+                "maximum": 999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Workman Death Count"
+          },
+          "workman_wage": {
+            "anyOf": [
+              {
+                "maxLength": 20,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Workman Wage"
+          },
+          "tppd_nature": {
+            "anyOf": [
+              {
+                "maxLength": 50,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Tppd Nature"
+          },
+          "tppd_cost": {
+            "anyOf": [
+              {
+                "minimum": 0,
+                "type": "number"
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Approximate cost of TPPD damage, INR",
+            "title": "Tppd Cost"
+          }
+        },
+        "title": "ThirdParty",
+        "type": "object"
+      },
+      "Vehicle": {
+        "additionalProperties": false,
+        "properties": {
+          "registration_number": {
+            "anyOf": [
+              {
+                "maxLength": 15,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Registration Number"
+          },
+          "make": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Maker's name as on the RC",
+            "title": "Make"
+          },
+          "model": {
+            "anyOf": [
+              {
+                "maxLength": 40,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Model"
+          },
+          "mfg_year": {
+            "anyOf": [
+              {
+                "pattern": "^\\d{4}(-\\d{2})?$",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "YYYY or YYYY-MM (month-year of manufacture)",
+            "title": "Mfg Year"
+          },
+          "engine_number": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Engine Number"
+          },
+          "chassis_number": {
+            "anyOf": [
+              {
+                "maxLength": 25,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Chassis Number"
+          },
+          "cubic_capacity": {
+            "anyOf": [
+              {
+                "maximum": 99999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Cubic Capacity"
+          },
+          "seating_capacity": {
+            "anyOf": [
+              {
+                "maximum": 99,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Seating Capacity"
+          },
+          "laden_weight": {
+            "anyOf": [
+              {
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Regd. laden weight, kg (commercial vehicles)",
+            "title": "Laden Weight"
+          },
+          "unladen_weight": {
+            "anyOf": [
+              {
+                "maximum": 999999,
+                "minimum": 0,
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Unladen weight, kg (commercial vehicles)",
+            "title": "Unladen Weight"
+          },
+          "permit_type": {
+            "anyOf": [
+              {
+                "maxLength": 100,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Wraps over up to 5 lines in the Type of Permit box",
+            "title": "Permit Type"
+          },
+          "use": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/VehicleUse"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "description": "Hire / Own use"
+          },
+          "trailers_attached": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Trailers Attached"
+          },
+          "trailer_numbers": {
+            "anyOf": [
+              {
+                "maxLength": 15,
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Trailer Numbers"
+          }
+        },
+        "title": "Vehicle",
+        "type": "object"
+      },
+      "VehicleUse": {
+        "enum": [
+          "hire",
+          "own use"
+        ],
+        "title": "VehicleUse",
+        "type": "string"
+      }
+    },
+    "additionalProperties": false,
+    "properties": {
+      "office_use": {
+        "$ref": "#/$defs/OfficeUse"
+      },
+      "intimation": {
+        "$ref": "#/$defs/Intimation"
+      },
+      "insurer_office": {
+        "$ref": "#/$defs/InsurerOffice"
+      },
+      "insured": {
+        "$ref": "#/$defs/Insured"
+      },
+      "policy": {
+        "$ref": "#/$defs/Policy"
+      },
+      "other_policy": {
+        "$ref": "#/$defs/OtherPolicy"
+      },
+      "vehicle": {
+        "$ref": "#/$defs/Vehicle"
+      },
+      "accident": {
+        "$ref": "#/$defs/Accident"
+      },
+      "driver": {
+        "$ref": "#/$defs/Driver"
+      },
+      "private_vehicle": {
+        "$ref": "#/$defs/PrivateVehicle"
+      },
+      "commercial": {
+        "$ref": "#/$defs/Commercial"
+      },
+      "third_party": {
+        "$ref": "#/$defs/ThirdParty"
+      },
+      "damage": {
+        "$ref": "#/$defs/Damage"
+      },
+      "declaration": {
+        "$ref": "#/$defs/Declaration"
+      },
+      "repair_voucher": {
+        "$ref": "#/$defs/RepairVoucher"
+      },
+      "bank": {
+        "$ref": "#/$defs/BankDetails"
+      },
+      "satisfaction_voucher": {
+        "$ref": "#/$defs/SatisfactionVoucher"
+      },
+      "signatures": {
+        "$ref": "#/$defs/Signatures"
+      }
+    },
+    "title": "NewIndiaMotorClaimForm",
+    "type": "object",
+    "x-form-id": "new_india_assurance.motor_claim_form",
+    "x-form-version": "1.0.0"
+  },
+  "kvp_mapping": {
+    "version": "1.0.0",
+    "fact_catalog": "kvp_pipeline/catalog.py (catalog 1.2.0)",
+    "description": "Fills data_schema fields from facts reconciled out of the user's uploaded documents and from the client ontology's claim concepts (claim.*). Each rule: field (data_schema path) <- facts (ordered) via a named transform in kvp_pipeline/transforms.py. Values land in the data model's natural types; the anchors then print them in this form's format (rendering.formatters).",
+    "rules": [
+      {
+        "field": "insurer_office",
+        "facts": [
+          "claim.insurer_office"
+        ],
+        "transform": "copy",
+        "note": "insurer office serving the branch (ontology insurers[].office) - the letter's 'To ... RO / DO / BO' lines"
+      },
+      {
+        "field": "policy.number",
+        "facts": [
+          "policy.number"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "policy.period_from",
+        "facts": [
+          "policy.period_from"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "policy.period_to",
+        "facts": [
+          "policy.period_to"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "policy.idv",
+        "facts": [
+          "policy.idv"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "insured.name",
+        "facts": [
+          "person.name"
+        ],
+        "transform": "copy",
+        "note": "Insured name from the RC per ontology precedence (S5 FROM RC)."
+      },
+      {
+        "field": "insured.address",
+        "facts": [
+          "person.address"
+        ],
+        "transform": "address_with_state",
+        "note": "RC address per ontology precedence (S5); state kept as 'Tamil Nadu'."
+      },
+      {
+        "field": "insured.pincode",
+        "facts": [
+          "person.address"
+        ],
+        "transform": "pincode_from_address"
+      },
+      {
+        "field": "insured.mobile",
+        "facts": [
+          "person.mobile"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.registration_number",
+        "facts": [
+          "vehicle.registration_number"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.make",
+        "facts": [
+          "vehicle.make"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.model",
+        "facts": [
+          "vehicle.model"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.mfg_year",
+        "facts": [
+          "vehicle.mfg_year"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.engine_number",
+        "facts": [
+          "vehicle.engine_number"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.chassis_number",
+        "facts": [
+          "vehicle.chassis_number"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.cubic_capacity",
+        "facts": [
+          "vehicle.cubic_capacity"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.seating_capacity",
+        "facts": [
+          "vehicle.seating_capacity"
+        ],
+        "transform": "copy",
+        "note": "'Total permitted seating capacity as per R.C.'"
+      },
+      {
+        "field": "vehicle.laden_weight",
+        "facts": [
+          "vehicle.laden_weight"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.unladen_weight",
+        "facts": [
+          "vehicle.unladen_weight"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.permit_type",
+        "facts": [
+          "permit.type"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "vehicle.use",
+        "facts": [
+          "vehicle.class",
+          "vehicle.is_transport"
+        ],
+        "transform": "hire_or_own_use"
+      },
+      {
+        "field": "driver.name",
+        "facts": [
+          "licence.holder_name"
+        ],
+        "transform": "copy",
+        "review": true,
+        "note": "Assumes the uploaded driving licence belongs to the person driving at the time of the accident."
+      },
+      {
+        "field": "driver.age",
+        "facts": [
+          "licence.date_of_birth"
+        ],
+        "transform": "age_at_accident",
+        "selectors": [
+          "claim.accident_date"
+        ],
+        "note": "claim.accident_date only fixes the day the age is counted on; the value comes from the DL."
+      },
+      {
+        "field": "driver.license_number",
+        "facts": [
+          "licence.number"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "driver.badge_number",
+        "facts": [
+          "licence.badge_number"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "driver.vehicle_classes",
+        "facts": [
+          "licence.vehicle_classes"
+        ],
+        "transform": "vehicle_classes_list"
+      },
+      {
+        "field": "driver.issuing_authority",
+        "facts": [
+          "licence.issuing_authority"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "driver.license_expiry",
+        "facts": [
+          "licence.valid_till_transport",
+          "licence.valid_till_non_transport"
+        ],
+        "transform": "licence_validity_for_vehicle",
+        "selectors": [
+          "vehicle.is_transport"
+        ],
+        "note": "vehicle.is_transport only selects which DL validity applies; the value itself comes from the DL."
+      },
+      {
+        "field": "accident.purpose_of_use",
+        "facts": [
+          "vehicle.class",
+          "vehicle.is_transport"
+        ],
+        "transform": "purpose_from_vehicle_class"
+      },
+      {
+        "field": "accident.date",
+        "facts": [
+          "claim.accident_date"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "accident.time",
+        "facts": [
+          "claim.accident_time"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "accident.place",
+        "facts": [
+          "claim.accident_place"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "accident.narration",
+        "facts": [
+          "claim.accident_narration"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "accident.occupants_count",
+        "facts": [
+          "claim.occupants_count"
+        ],
+        "transform": "copy",
+        "note": "'Total No. of Persons travelled at the material time of accident' (ontology: moving 1 / parked 0)"
+      },
+      {
+        "field": "damage.inspection_place",
+        "facts": [
+          "claim.workshop_name",
+          "claim.workshop_address"
+        ],
+        "transform": "join_facts",
+        "note": "vehicle inspected at the branch workshop; printed at the workshop-address size (8 pt)"
+      },
+      {
+        "field": "damage.repairer_phone",
+        "facts": [
+          "claim.workshop_phone"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "damage.estimated_cost",
+        "facts": [
+          "claim.estimate_amount"
+        ],
+        "transform": "copy"
+      },
+      {
+        "field": "declaration.date",
+        "facts": [
+          "claim.declaration_date"
+        ],
+        "transform": "copy",
+        "note": "today's date, as in the existing app"
+      },
+      {
+        "field": "declaration.place",
+        "facts": [
+          "claim.declaration_place"
+        ],
+        "transform": "copy",
+        "note": "branch town, as in the existing app"
+      },
+      {
+        "field": "repair_voucher.repairer_name",
+        "facts": [
+          "claim.workshop_name"
+        ],
+        "transform": "copy",
+        "note": "workshop = JS Windshields (branch decides the workshop)"
+      },
+      {
+        "field": "repair_voucher.place",
+        "facts": [
+          "claim.declaration_place"
+        ],
+        "transform": "copy",
+        "note": "branch town"
+      },
+      {
+        "field": "bank.name",
+        "facts": [
+          "claim.bank_details"
+        ],
+        "transform": "pick_key",
+        "key": "bank",
+        "note": "cashless only (ontology bank_details_if_cashless)"
+      },
+      {
+        "field": "bank.branch",
+        "facts": [
+          "claim.bank_details"
+        ],
+        "transform": "pick_key",
+        "key": "branch"
+      },
+      {
+        "field": "bank.account_number",
+        "facts": [
+          "claim.bank_details"
+        ],
+        "transform": "pick_key",
+        "key": "account_number"
+      },
+      {
+        "field": "bank.ifsc",
+        "facts": [
+          "claim.bank_details"
+        ],
+        "transform": "pick_key",
+        "key": "ifsc"
+      }
+    ],
+    "user_input_fields": [
+      "intimation.date",
+      "intimation.time",
+      "other_policy.number",
+      "other_policy.period",
+      "other_policy.insurer",
+      "accident.pincode",
+      "accident.other_vehicle_number",
+      "accident.spot_survey_at",
+      "accident.police.reported",
+      "accident.police.station",
+      "accident.police.fir_number",
+      "accident.police.fir_date",
+      "accident.police.charges",
+      "accident.police.complainant",
+      "accident.police.no_fir_reason",
+      "driver.authorities",
+      "driver.suspension_reason",
+      "vehicle.trailer_numbers",
+      "commercial.goods_weight",
+      "commercial.goods_type",
+      "third_party.injured_count",
+      "third_party.death_count",
+      "third_party.workman_injured_count",
+      "third_party.workman_death_count",
+      "third_party.workman_wage",
+      "third_party.tppd_nature",
+      "third_party.tppd_cost",
+      "damage.nature",
+      "repair_voucher.amount",
+      "repair_voucher.satisfaction_date",
+      "repair_voucher.total_liability",
+      "repair_voucher.date",
+      "satisfaction_voucher.amount",
+      "satisfaction_voucher.date",
+      "signatures.insured_image",
+      "signatures.repairer_image"
+    ],
+    "not_filled_by_applicant": [
+      "office_use.claim_number",
+      "office_use.received_on",
+      "office_use.received_at",
+      "office_use.claim_form_issued_by",
+      "office_use.claim_form_issued_on",
+      "office_use.surveyor_name"
+    ],
+    "ontology": "ontology/jswindshields.ontology.json - ultimate decider; its rules are applied after these rules and override them (all Yes/No -> No: police reported, vehicle still at spot, private-vehicle occupants carried / injured, public liability, trailers, workman injured, licence suspended)",
+    "blank_by_rule": {
+      "driver.relationship": "ontology rule driver_from_dl_only - not printed on the DL"
+    },
+    "not_on_template": {
+      "claim.accident_type": "printed only through the narration (brief particulars)"
+    }
+  },
+  "rendering": {
+    "coordinate_system": {
+      "units": "pt (1/72 in)",
+      "origin": "top-left of page",
+      "y_axis": "down",
+      "rect": "[x0, y0, x1, y1] - writable area",
+      "baseline": "y of the text baseline for text anchors",
+      "note": "PyMuPDF (fitz) uses this convention natively. For ReportLab / bottom-left origin use y_rl = page.height - y. Page 5 is landscape."
+    },
+    "pages": [
+      {
+        "index": 0,
+        "width": 595.27,
+        "height": 841.89
+      },
+      {
+        "index": 1,
+        "width": 595.27,
+        "height": 841.89
+      },
+      {
+        "index": 2,
+        "width": 595.27,
+        "height": 841.89
+      },
+      {
+        "index": 3,
+        "width": 595.27,
+        "height": 841.89
+      },
+      {
+        "index": 4,
+        "width": 841.89,
+        "height": 595.27
+      }
+    ],
+    "kinds": {
+      "text": "Single line on an underline / in a box. Shrink from font_size down to min_font_size; still too long is an error. flow_group: one value word-wrapped over the group's lines in flow_order. align right/left/center.",
+      "multiline": "Wrapped paragraph inside rect, shrink to min_font_size if needed.",
+      "checkbox": "Mark when `when` is true. label_rect = the printed option word (target for underline-style marks required by a business ontology).",
+      "mark": "Mark a printed token (AM / PM) when `when` is true.",
+      "mask": "Paint rect with `fill` when `when` is true (white-out obsolete pre-printed text).",
+      "image": "Place image (signature) inside rect, fit contain, bottom-aligned. Empty value = leave blank for wet signature."
+    },
+    "value_syntax": {
+      "placeholder": "{dotted.path|formatter} - path into the data model, list items as name[0]",
+      "optional_segment": "[[...]] - whole segment dropped if any placeholder inside is empty",
+      "empty_rule": "If a placeholder outside [[ ]] is empty the anchor is skipped (or the next `fallback` template is tried)"
+    },
+    "size_class": "font size key into the client ontology render_policy.font_size_by_field (e.g. workshop_address = 8 pt)",
+    "when_ops": {
+      "true": "value is true",
+      "false": "value is false (null is neither)",
+      "eq": "value == when.value",
+      "not_null": "value present",
+      "am": "time < 12:00",
+      "pm": "time >= 12:00"
+    },
+    "formatters": {
+      "upper": "Upper-case",
+      "upper_compact": "Upper-case, remove all whitespace",
+      "vehicle_reg": "Upper-case, remove whitespace, hyphens and dots",
+      "digits": "Keep digits only",
+      "int": "Integer as plain digits",
+      "year": "Year (YYYY) of a date or YYYY-MM",
+      "date_dmy": "DD/MM/YYYY",
+      "date_dm_slash": "DD/MM/ (before a printed \"20\")",
+      "year_yy": "Last two digits of the year (after a printed \"20\")",
+      "time_12h": "hh:mm AM/PM",
+      "time_hm_12h": "hh:mm on a 12-hour clock (pair with AM/PM marks)",
+      "day_ordinal": "Day of month as ordinal, e.g. 4th",
+      "month_name": "Full month name",
+      "month_year": "Full month name and 4-digit year, e.g. November 2026",
+      "inr": "Indian digit grouping with 2 decimals, e.g. 1,25,000.00",
+      "yes_no": "YES / NO"
+    }
+  },
+  "anchors": [
+    {
+      "id": "letter.from#1",
+      "page": 0,
+      "kind": "text",
+      "label": "From (insured name)",
+      "rect": [106.29, 100.1, 390.6, 114.27],
+      "baseline": 112.01,
+      "value": "{insured.name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.from#2",
+      "page": 0,
+      "kind": "text",
+      "label": "From (address line 1)",
+      "rect": [106.29, 117.39, 390.6, 131.56],
+      "baseline": 129.29,
+      "value": "{insured.address|upper}[[ - {insured.pincode|digits}]]",
+      "flow_group": "letter.from_address",
+      "flow_order": 1,
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.from#3",
+      "page": 0,
+      "kind": "text",
+      "label": "From (address line 2)",
+      "rect": [106.29, 134.68, 390.6, 148.86],
+      "baseline": 146.59,
+      "value": "{insured.address|upper}[[ - {insured.pincode|digits}]]",
+      "flow_group": "letter.from_address",
+      "flow_order": 2,
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.from#4",
+      "page": 0,
+      "kind": "text",
+      "label": "From (address line 3)",
+      "rect": [106.29, 151.69, 390.6, 165.86],
+      "baseline": 163.59,
+      "value": "{insured.address|upper}[[ - {insured.pincode|digits}]]",
+      "flow_group": "letter.from_address",
+      "flow_order": 3,
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.from#5",
+      "page": 0,
+      "kind": "text",
+      "label": "From (mobile)",
+      "rect": [106.29, 168.7, 197.27, 182.88],
+      "baseline": 180.61,
+      "value": "PH: {insured.mobile|digits}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 18
+    },
+    {
+      "id": "letter.date",
+      "page": 0,
+      "kind": "text",
+      "label": "Date",
+      "rect": [487.56, 100.38, 567.49, 114.56],
+      "baseline": 112.29,
+      "value": "{intimation.date|date_dmy}",
+      "fallback": [
+        "{declaration.date|date_dmy}"
+      ],
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 16
+    },
+    {
+      "id": "letter.place",
+      "page": 0,
+      "kind": "text",
+      "label": "Place",
+      "rect": [487.56, 117.39, 567.49, 131.56],
+      "baseline": 129.29,
+      "value": "{declaration.place|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 16
+    },
+    {
+      "id": "letter.time",
+      "page": 0,
+      "kind": "text",
+      "label": "Time",
+      "rect": [487.56, 134.68, 567.49, 148.86],
+      "baseline": 146.59,
+      "value": "{intimation.time|time_12h}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 16
+    },
+    {
+      "id": "letter.to#1",
+      "page": 0,
+      "kind": "text",
+      "label": "To - RO / DO / BO (line 1)",
+      "rect": [105.73, 246.08, 389.75, 260.25],
+      "baseline": 257.99,
+      "value": "{insurer_office.lines[0]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.to#2",
+      "page": 0,
+      "kind": "text",
+      "label": "To - RO / DO / BO (line 2)",
+      "rect": [105.73, 265.92, 389.75, 280.09],
+      "baseline": 277.83,
+      "value": "{insurer_office.lines[1]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.to#3",
+      "page": 0,
+      "kind": "text",
+      "label": "To - RO / DO / BO (line 3)",
+      "rect": [105.73, 285.77, 389.75, 299.95],
+      "baseline": 297.68,
+      "value": "{insurer_office.lines[2]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 57
+    },
+    {
+      "id": "letter.ref_date",
+      "page": 0,
+      "kind": "text",
+      "label": "Ref. : Claim Intimation on",
+      "rect": [229.31, 325.45, 337.02, 339.63],
+      "baseline": 337.36,
+      "value": "{intimation.date|date_dmy}",
+      "fallback": [
+        "{declaration.date|date_dmy}"
+      ],
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 21
+    },
+    {
+      "id": "letter.policy_number",
+      "page": 0,
+      "kind": "text",
+      "label": "POLICY NO.",
+      "rect": [297.43, 378.17, 564.36, 392.35],
+      "baseline": 390.08,
+      "value": "{policy.number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 53
+    },
+    {
+      "id": "letter.period_from",
+      "page": 0,
+      "kind": "text",
+      "label": "PERIOD OF POLICY - FROM",
+      "rect": [331.08, 398.01, 455.23, 412.19],
+      "baseline": 409.92,
+      "value": "{policy.period_from|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 25
+    },
+    {
+      "id": "letter.period_to",
+      "page": 0,
+      "kind": "text",
+      "label": "PERIOD OF POLICY - TO",
+      "rect": [473.1, 398.31, 564.08, 412.48],
+      "baseline": 410.21,
+      "value": "{policy.period_to|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 18
+    },
+    {
+      "id": "letter.accident_date_dm",
+      "page": 0,
+      "kind": "text",
+      "label": "DATE OF ACCIDENT (day/month, before the printed \"20\")",
+      "rect": [297.43, 417.87, 350.92, 432.04],
+      "baseline": 429.77,
+      "value": "{accident.date|date_dm_slash}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "right",
+      "max_chars": 10
+    },
+    {
+      "id": "letter.accident_date_yy",
+      "page": 0,
+      "kind": "text",
+      "label": "DATE OF ACCIDENT (year, after the printed \"20\")",
+      "rect": [367.36, 420.09, 387.2, 431.99],
+      "baseline": 429.3,
+      "value": "{accident.date|year_yy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 4
+    },
+    {
+      "id": "letter.accident_time",
+      "page": 0,
+      "kind": "text",
+      "label": "TIME OF ACCIDENT",
+      "rect": [398.54, 417.87, 529.22, 432.04],
+      "baseline": 429.77,
+      "value": "{accident.time|time_hm_12h}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 26
+    },
+    {
+      "id": "accident.time#am",
+      "page": 0,
+      "kind": "mark",
+      "label": "AM",
+      "rect": [527.81, 418.65, 547.03, 432.35],
+      "when": {
+        "path": "accident.time",
+        "op": "am"
+      },
+      "mark": "underline"
+    },
+    {
+      "id": "accident.time#pm",
+      "page": 0,
+      "kind": "mark",
+      "label": "PM",
+      "rect": [546.57, 418.65, 565.79, 432.35],
+      "when": {
+        "path": "accident.time",
+        "op": "pm"
+      },
+      "mark": "underline"
+    },
+    {
+      "id": "letter.accident_place",
+      "page": 0,
+      "kind": "text",
+      "label": "SPOT OF ACCIDENT",
+      "rect": [297.43, 437.71, 564.36, 451.88],
+      "baseline": 449.61,
+      "value": "{accident.place|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 53
+    },
+    {
+      "id": "letter.driver_name",
+      "page": 0,
+      "kind": "text",
+      "label": "NAME OF THE DRIVER AT THE TIME OF ACCIDENT",
+      "rect": [293.1, 477.39, 566.36, 491.56],
+      "baseline": 489.29,
+      "value": "{driver.name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 55
+    },
+    {
+      "id": "letter.vehicle",
+      "page": 0,
+      "kind": "text",
+      "label": "VEHICLE MAKE & REGN. NO.",
+      "rect": [297.15, 496.94, 564.08, 511.12],
+      "baseline": 508.85,
+      "value": "[[{vehicle.make|upper} - ]]{vehicle.registration_number|vehicle_reg}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 53
+    },
+    {
+      "id": "accident.police.reported#yes",
+      "page": 0,
+      "kind": "checkbox",
+      "label": "MATTER REPORTED TO POLICE - YES",
+      "rect": [295.64, 516.87, 320.1, 530.57],
+      "label_rect": [297.34, 517.72, 318.4, 529.72],
+      "when": {
+        "path": "accident.police.reported",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "accident.police.reported#no",
+      "page": 0,
+      "kind": "checkbox",
+      "label": "MATTER REPORTED TO POLICE - NO",
+      "rect": [325.47, 516.87, 344.66, 530.57],
+      "label_rect": [327.18, 517.72, 342.96, 529.72],
+      "when": {
+        "path": "accident.police.reported",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "letter.police_station",
+      "page": 0,
+      "kind": "text",
+      "label": "IF YES, POLICE STATION",
+      "rect": [390.05, 556.76, 563.52, 570.93],
+      "baseline": 568.66,
+      "value": "{accident.police.station|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 35
+    },
+    {
+      "id": "accident.vehicle_at_spot#yes",
+      "page": 0,
+      "kind": "checkbox",
+      "label": "VEHILCE IS STILL AT THE SPOT - PL. ARRANGE SPOT SURVEY - YES",
+      "rect": [295.36, 590.29, 319.82, 603.99],
+      "label_rect": [297.06, 591.14, 318.12, 603.14],
+      "when": {
+        "path": "accident.vehicle_at_spot",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "accident.vehicle_at_spot#no",
+      "page": 0,
+      "kind": "checkbox",
+      "label": "VEHILCE IS STILL AT THE SPOT - PL. ARRANGE SPOT SURVEY - NO",
+      "rect": [325.19, 590.29, 344.38, 603.99],
+      "label_rect": [326.89, 591.14, 342.68, 603.14],
+      "when": {
+        "path": "accident.vehicle_at_spot",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "letter.spot_survey_at",
+      "page": 0,
+      "kind": "text",
+      "label": "SPOT SURVEY WAS ARRANGED BY YOUR OFFICE AT",
+      "rect": [297.15, 623.94, 564.08, 638.11],
+      "baseline": 635.85,
+      "value": "{accident.spot_survey_at|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 53
+    },
+    {
+      "id": "letter.signature",
+      "page": 0,
+      "kind": "image",
+      "label": "SIGNATURE OF THE INSURED",
+      "rect": [402.52, 664.72, 564.08, 684.56],
+      "value": "{signatures.insured_image}",
+      "image_height_mm": 7,
+      "fit": "contain",
+      "align": "left"
+    },
+    {
+      "id": "office_use.received_on",
+      "page": 0,
+      "kind": "text",
+      "label": "FOR OFFICE USE - RECEIVED ON",
+      "rect": [181.98, 737.89, 344.68, 752.07],
+      "baseline": 749.8,
+      "value": "{office_use.received_on|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 32
+    },
+    {
+      "id": "office_use.received_at",
+      "page": 0,
+      "kind": "text",
+      "label": "FOR OFFICE USE - AT",
+      "rect": [363.68, 737.89, 520.71, 752.07],
+      "baseline": 749.8,
+      "value": "{office_use.received_at|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 31
+    },
+    {
+      "id": "office_use.claim_form_issued_by",
+      "page": 0,
+      "kind": "text",
+      "label": "FOR OFFICE USE - CLAIM FORM ISSUED BY",
+      "rect": [235.84, 756.32, 343.27, 770.49],
+      "baseline": 768.22,
+      "value": "{office_use.claim_form_issued_by|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 21
+    },
+    {
+      "id": "office_use.claim_form_issued_on",
+      "page": 0,
+      "kind": "text",
+      "label": "FOR OFFICE USE - ON",
+      "rect": [368.78, 756.32, 564.36, 770.49],
+      "baseline": 768.22,
+      "value": "{office_use.claim_form_issued_on|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 39
+    },
+    {
+      "id": "office_use.surveyor_name",
+      "page": 0,
+      "kind": "text",
+      "label": "FOR OFFICE USE - Mr. ... deputed for a spot survey",
+      "rect": [123.87, 774.75, 413.27, 788.92],
+      "baseline": 786.65,
+      "value": "{office_use.surveyor_name|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 58
+    },
+    {
+      "id": "insured.name",
+      "page": 1,
+      "kind": "text",
+      "label": "Name of the Insured",
+      "rect": [166.96, 141.48, 369.34, 155.65],
+      "baseline": 153.39,
+      "value": "{insured.name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 40
+    },
+    {
+      "id": "insured.address#1",
+      "page": 1,
+      "kind": "text",
+      "label": "Address (line 1)",
+      "rect": [109.12, 155.09, 369.34, 169.26],
+      "baseline": 166.99,
+      "value": "{insured.address|upper}[[ - {insured.pincode|digits}]]",
+      "flow_group": "insured.address",
+      "flow_order": 1,
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 52
+    },
+    {
+      "id": "insured.address#2",
+      "page": 1,
+      "kind": "text",
+      "label": "Address (line 2)",
+      "rect": [69.16, 168.98, 369.35, 183.16],
+      "baseline": 180.89,
+      "value": "{insured.address|upper}[[ - {insured.pincode|digits}]]",
+      "flow_group": "insured.address",
+      "flow_order": 2,
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 60
+    },
+    {
+      "id": "insured.mobile",
+      "page": 1,
+      "kind": "text",
+      "label": "Tel. / Mobile No. (Must)",
+      "rect": [167.8, 184.01, 369.34, 198.18],
+      "baseline": 195.91,
+      "value": "{insured.mobile|digits}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 40
+    },
+    {
+      "id": "office_use.claim_number",
+      "page": 1,
+      "kind": "text",
+      "label": "Claim No. / HUB File No.",
+      "rect": [184.67, 205.08, 331.78, 222.93],
+      "baseline": 217.26,
+      "value": "{office_use.claim_number|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 29
+    },
+    {
+      "id": "intimation.date_time",
+      "page": 1,
+      "kind": "text",
+      "label": "Date & Time of Intimation",
+      "rect": [427.31, 204.8, 574.42, 222.65],
+      "baseline": 216.98,
+      "value": "{intimation.date|date_dmy}[[ {intimation.time|time_12h}]]",
+      "fallback": [
+        "{declaration.date|date_dmy}"
+      ],
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 29
+    },
+    {
+      "id": "policy.number",
+      "page": 1,
+      "kind": "text",
+      "label": "Policy / CN No.",
+      "rect": [184.67, 250.44, 331.78, 268.29],
+      "baseline": 262.63,
+      "value": "{policy.number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 29
+    },
+    {
+      "id": "policy.period",
+      "page": 1,
+      "kind": "text",
+      "label": "Period of Insurance",
+      "rect": [427.6, 250.15, 574.43, 268.28],
+      "baseline": 262.47,
+      "value": "{policy.period_from|date_dmy} TO {policy.period_to|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 29
+    },
+    {
+      "id": "other_policy.number",
+      "page": 1,
+      "kind": "text",
+      "label": "Other policy - Policy No.",
+      "rect": [184.67, 294.66, 331.78, 312.5],
+      "baseline": 306.84,
+      "value": "{other_policy.number|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 29
+    },
+    {
+      "id": "other_policy.period",
+      "page": 1,
+      "kind": "text",
+      "label": "Other policy - Period of Insurance",
+      "rect": [427.6, 292.1, 574.43, 309.95],
+      "baseline": 304.29,
+      "value": "{other_policy.period|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 29
+    },
+    {
+      "id": "other_policy.insurer",
+      "page": 1,
+      "kind": "text",
+      "label": "Other policy - Name of the Insurance Company",
+      "rect": [223.51, 318.19, 574.43, 336.32],
+      "baseline": 330.51,
+      "value": "{other_policy.insurer|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 70
+    },
+    {
+      "id": "vehicle.registration_number",
+      "page": 1,
+      "kind": "text",
+      "label": "The insured vehicle - Regd. No.",
+      "rect": [66.28, 371.28, 136.86, 386.58],
+      "baseline": 382.19,
+      "value": "{vehicle.registration_number|vehicle_reg}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 14
+    },
+    {
+      "id": "vehicle.make",
+      "page": 1,
+      "kind": "multiline",
+      "label": "The insured vehicle - Make",
+      "rect": [141.39, 371.28, 210.84, 386.58],
+      "value": "{vehicle.make|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "line_height": 1.2,
+      "align": "center"
+    },
+    {
+      "id": "vehicle.mfg_year",
+      "page": 1,
+      "kind": "text",
+      "label": "The insured vehicle - Year",
+      "rect": [215.37, 371.28, 284.82, 386.58],
+      "baseline": 382.19,
+      "value": "{vehicle.mfg_year|year}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 14
+    },
+    {
+      "id": "vehicle.engine_number",
+      "page": 1,
+      "kind": "text",
+      "label": "The insured vehicle - Engine No.",
+      "rect": [289.35, 371.28, 367.01, 386.58],
+      "baseline": 382.19,
+      "value": "{vehicle.engine_number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "vehicle.chassis_number",
+      "page": 1,
+      "kind": "text",
+      "label": "The insured vehicle - Chassis No.",
+      "rect": [371.55, 371.28, 449.21, 386.58],
+      "baseline": 382.19,
+      "value": "{vehicle.chassis_number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "vehicle.cubic_capacity",
+      "page": 1,
+      "kind": "text",
+      "label": "The insured vehicle - Cubic/Carrying Capacity",
+      "rect": [453.74, 371.28, 574.34, 386.58],
+      "baseline": 382.19,
+      "value": "{vehicle.cubic_capacity|int} CC",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 24
+    },
+    {
+      "id": "accident.date",
+      "page": 1,
+      "kind": "text",
+      "label": "Accident - Date",
+      "rect": [144.98, 413.43, 223.5, 430.15],
+      "baseline": 425.05,
+      "value": "{accident.date|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.time",
+      "page": 1,
+      "kind": "text",
+      "label": "Accident - Time",
+      "rect": [317.61, 413.43, 395.84, 430.15],
+      "baseline": 425.05,
+      "value": "{accident.time|time_12h}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.place",
+      "page": 1,
+      "kind": "text",
+      "label": "Accident - Place",
+      "rect": [497.33, 410.31, 574.43, 421.64],
+      "baseline": 419.23,
+      "value": "{accident.place|upper}",
+      "shorten_to": "before_comma",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.pincode",
+      "page": 1,
+      "kind": "text",
+      "label": "Accident - Pincode",
+      "rect": [497.33, 423.63, 574.43, 434.11],
+      "baseline": 432.13,
+      "value": "{accident.pincode|digits}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.police.station",
+      "page": 1,
+      "kind": "text",
+      "label": "Accident - Police Station",
+      "rect": [497.33, 436.1, 574.43, 444.04],
+      "baseline": 443.33,
+      "value": "{accident.police.station|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.police.fir",
+      "page": 1,
+      "kind": "text",
+      "label": "FIR No. & Date",
+      "rect": [144.98, 432.14, 223.5, 447.45],
+      "baseline": 443.05,
+      "value": "{accident.police.fir_number|upper}[[ / {accident.police.fir_date|date_dmy}]]",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.police.charges",
+      "page": 1,
+      "kind": "text",
+      "label": "Charges u/s",
+      "rect": [317.61, 432.14, 395.84, 447.45],
+      "baseline": 443.05,
+      "value": "{accident.police.charges|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "accident.other_vehicle_number",
+      "page": 1,
+      "kind": "text",
+      "label": "In case other Vehicle is involved, specify vehicle No.",
+      "rect": [370.91, 452.26, 574.43, 467.57],
+      "baseline": 463.17,
+      "value": "{accident.other_vehicle_number|vehicle_reg}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 41
+    },
+    {
+      "id": "accident.police.complainant",
+      "page": 1,
+      "kind": "text",
+      "label": "Name of the Complainant, who lodged the FIR",
+      "rect": [370.91, 469.56, 574.43, 483.73],
+      "baseline": 479.9,
+      "value": "{accident.police.complainant|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 41
+    },
+    {
+      "id": "accident.purpose_of_use",
+      "page": 1,
+      "kind": "text",
+      "label": "For what purpose was the vehicle being used at the material time ?",
+      "rect": [370.91, 485.71, 574.43, 501.29],
+      "baseline": 496.76,
+      "value": "{accident.purpose_of_use|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 41
+    },
+    {
+      "id": "accident.narration",
+      "page": 1,
+      "kind": "multiline",
+      "label": "Brief particulars of the accident",
+      "rect": [177.58, 508.96, 574.43, 565.36],
+      "value": "{accident.narration|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "line_height": 1.2,
+      "align": "center"
+    },
+    {
+      "id": "accident.police.no_fir_reason",
+      "page": 1,
+      "kind": "text",
+      "label": "If no FIR is lodged, specify the reasons",
+      "rect": [256.67, 571.6, 574.43, 593.43],
+      "baseline": 585.78,
+      "value": "{accident.police.no_fir_reason|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 64
+    },
+    {
+      "id": "damage.inspection_place",
+      "page": 1,
+      "kind": "multiline",
+      "label": "When & Where can the damaged vehicle be inspected",
+      "rect": [346.82, 663.73, 574.43, 678.74],
+      "value": "{damage.inspection_place|upper}",
+      "size_class": "workshop_address",
+      "font_size": 9,
+      "min_font_size": 6,
+      "line_height": 1.2,
+      "align": "center"
+    },
+    {
+      "id": "damage.repairer_phone",
+      "page": 1,
+      "kind": "text",
+      "label": "Repairer Ph. No.",
+      "rect": [148.67, 683.85, 285.59, 698.86],
+      "baseline": 694.61,
+      "value": "{damage.repairer_phone|digits}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 27
+    },
+    {
+      "id": "damage.nature",
+      "page": 1,
+      "kind": "text",
+      "label": "Nature of Damage to Vehicle",
+      "rect": [195.73, 707.1, 259.22, 725.23],
+      "baseline": 719.42,
+      "value": "{damage.nature|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 12
+    },
+    {
+      "id": "policy.idv",
+      "page": 1,
+      "kind": "text",
+      "label": "IDV (Rs)",
+      "rect": [324.42, 707.1, 381.96, 725.23],
+      "baseline": 719.42,
+      "value": "{policy.idv|inr}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 11
+    },
+    {
+      "id": "damage.estimated_cost",
+      "page": 1,
+      "kind": "text",
+      "label": "Approximate Estimated Cost of repairs",
+      "rect": [496.77, 705.4, 560.26, 723.53],
+      "baseline": 717.72,
+      "value": "{damage.estimated_cost|inr}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 12
+    },
+    {
+      "id": "driver.name",
+      "page": 2,
+      "kind": "text",
+      "label": "Driver - Name",
+      "rect": [270.84, 96.8, 421.64, 114.08],
+      "baseline": 108.7,
+      "value": "{driver.name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 30
+    },
+    {
+      "id": "driver.age",
+      "page": 2,
+      "kind": "text",
+      "label": "Driver - Age",
+      "rect": [537.02, 96.8, 567.06, 113.8],
+      "baseline": 108.56,
+      "value": "{driver.age|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 6
+    },
+    {
+      "id": "driver.relationship#self",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Relationship with Insured - self",
+      "rect": [319.17, 122.45, 337.88, 141.71],
+      "when": {
+        "path": "driver.relationship",
+        "op": "eq",
+        "value": "self"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "driver.relationship#paid_driver",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Relationship with Insured - paid_driver",
+      "rect": [397.13, 122.45, 415.83, 141.71],
+      "when": {
+        "path": "driver.relationship",
+        "op": "eq",
+        "value": "paid_driver"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "driver.relationship#relation",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Relationship with Insured - relation",
+      "rect": [475.36, 122.45, 494.06, 141.71],
+      "when": {
+        "path": "driver.relationship",
+        "op": "eq",
+        "value": "relation"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "driver.relationship#friend",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Relationship with Insured - friend",
+      "rect": [549.07, 122.45, 567.21, 141.71],
+      "when": {
+        "path": "driver.relationship",
+        "op": "eq",
+        "value": "friend"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "driver.license_number",
+      "page": 2,
+      "kind": "text",
+      "label": "Driving Licence No.",
+      "rect": [270.84, 148.96, 372.6, 161.71],
+      "baseline": 158.59,
+      "value": "{driver.license_number|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 20
+    },
+    {
+      "id": "driver.badge_number",
+      "page": 2,
+      "kind": "text",
+      "label": "Badge No.",
+      "rect": [270.84, 163.7, 372.6, 176.73],
+      "baseline": 173.47,
+      "value": "{driver.badge_number|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 20
+    },
+    {
+      "id": "driver.vehicle_classes",
+      "page": 2,
+      "kind": "text",
+      "label": "Types of Vehicles Authorised to drive",
+      "rect": [270.84, 178.72, 372.6, 191.19],
+      "baseline": 188.22,
+      "value": "{driver.vehicle_classes|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 20
+    },
+    {
+      "id": "driver.issuing_authority",
+      "page": 2,
+      "kind": "text",
+      "label": "Issuing Authority",
+      "rect": [464.45, 153.21, 567.06, 163.69],
+      "baseline": 161.71,
+      "value": "{driver.issuing_authority|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 20
+    },
+    {
+      "id": "driver.license_expiry",
+      "page": 2,
+      "kind": "text",
+      "label": "Date of Expiry",
+      "rect": [464.45, 165.68, 567.06, 175.59],
+      "baseline": 173.9,
+      "value": "{driver.license_expiry|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 20
+    },
+    {
+      "id": "driver.authorities#1",
+      "page": 2,
+      "kind": "text",
+      "label": "Original Issuing / renewing Authority 1",
+      "rect": [285.87, 196.58, 415.69, 211.59],
+      "baseline": 207.35,
+      "value": "{driver.authorities[0]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 26
+    },
+    {
+      "id": "driver.authorities#2",
+      "page": 2,
+      "kind": "text",
+      "label": "Original Issuing / renewing Authority 2",
+      "rect": [436.1, 196.58, 565.92, 211.59],
+      "baseline": 207.35,
+      "value": "{driver.authorities[1]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 26
+    },
+    {
+      "id": "driver.authorities#3",
+      "page": 2,
+      "kind": "text",
+      "label": "Original Issuing / renewing Authority 3",
+      "rect": [285.87, 213.59, 415.69, 231.72],
+      "baseline": 225.91,
+      "value": "{driver.authorities[2]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 26
+    },
+    {
+      "id": "driver.authorities#4",
+      "page": 2,
+      "kind": "text",
+      "label": "Original Issuing / renewing Authority 4",
+      "rect": [436.1, 213.59, 565.92, 231.72],
+      "baseline": 225.91,
+      "value": "{driver.authorities[3]|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 26
+    },
+    {
+      "id": "driver.licence_suspended",
+      "page": 2,
+      "kind": "text",
+      "label": "Whether the Driving Licence is / was suspended",
+      "rect": [477.77, 236.54, 567.06, 254.11],
+      "baseline": 248.59,
+      "value": "{driver.licence_suspended|yes_no}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 18
+    },
+    {
+      "id": "driver.suspension_reason",
+      "page": 2,
+      "kind": "text",
+      "label": "Reasons with period of suspension",
+      "rect": [180.14, 259.22, 567.06, 276.79],
+      "baseline": 271.26,
+      "value": "{driver.suspension_reason|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 78
+    },
+    {
+      "id": "private_vehicle.occupants_carried#yes",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Private vehicle - Occupant(s) / Pillion-Rider(s) carried - YES",
+      "rect": [271.26, 306.09, 290.23, 319.04],
+      "label_rect": [272.96, 306.94, 288.53, 318.19],
+      "when": {
+        "path": "private_vehicle.occupants_carried",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "private_vehicle.occupants_carried#no",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Private vehicle - Occupant(s) / Pillion-Rider(s) carried - NO",
+      "rect": [294.77, 306.09, 310.36, 319.04],
+      "label_rect": [296.47, 306.94, 308.66, 318.19],
+      "when": {
+        "path": "private_vehicle.occupants_carried",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "private_vehicle.occupants_injured#yes",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Private vehicle - Occupant(s) / Pillion-Rider(s) injured / died - YES",
+      "rect": [528.65, 306.09, 547.62, 319.04],
+      "label_rect": [530.36, 306.94, 545.92, 318.19],
+      "when": {
+        "path": "private_vehicle.occupants_injured",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "private_vehicle.occupants_injured#no",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Private vehicle - Occupant(s) / Pillion-Rider(s) injured / died - NO",
+      "rect": [552.16, 306.09, 567.75, 319.04],
+      "label_rect": [553.86, 306.94, 566.05, 318.19],
+      "when": {
+        "path": "private_vehicle.occupants_injured",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "vehicle.laden_weight",
+      "page": 2,
+      "kind": "text",
+      "label": "Regd. Laden Weight (Kgs)",
+      "rect": [147.82, 349.93, 206.2, 367.5],
+      "baseline": 361.98,
+      "value": "{vehicle.laden_weight|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 11
+    },
+    {
+      "id": "vehicle.unladen_weight",
+      "page": 2,
+      "kind": "text",
+      "label": "Unladen Weight (Kgs)",
+      "rect": [317.9, 349.93, 376.01, 367.5],
+      "baseline": 361.98,
+      "value": "{vehicle.unladen_weight|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 11
+    },
+    {
+      "id": "commercial.goods_weight",
+      "page": 2,
+      "kind": "text",
+      "label": "Weight of Goods carried (or) Empty (Kgs)",
+      "rect": [490.24, 349.93, 548.63, 367.5],
+      "baseline": 361.98,
+      "value": "{commercial.goods_weight|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 11
+    },
+    {
+      "id": "vehicle.permit_type",
+      "page": 2,
+      "kind": "multiline",
+      "label": "Type of Permit",
+      "rect": [147.82, 369.49, 224.63, 414.27],
+      "value": "{vehicle.permit_type|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "line_height": 1.2,
+      "align": "center"
+    },
+    {
+      "id": "commercial.goods_type",
+      "page": 2,
+      "kind": "multiline",
+      "label": "Type of Goods carried",
+      "rect": [317.9, 369.49, 394.43, 414.27],
+      "value": "{commercial.goods_type|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "line_height": 1.2,
+      "align": "center"
+    },
+    {
+      "id": "commercial.public_liability_required#yes",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Whether Public Liability Policy is required (Hazardous Goods) - YES",
+      "rect": [509.66, 383.13, 528.38, 395.33],
+      "label_rect": [511.36, 383.98, 526.68, 394.48],
+      "when": {
+        "path": "commercial.public_liability_required",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "commercial.public_liability_required#no",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Whether Public Liability Policy is required (Hazardous Goods) - NO",
+      "rect": [532.8, 383.13, 548.2, 395.33],
+      "label_rect": [534.5, 383.98, 546.5, 394.48],
+      "when": {
+        "path": "commercial.public_liability_required",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "accident.occupants_count",
+      "page": 2,
+      "kind": "text",
+      "label": "Total No. of Persons travelled at the material time of accident",
+      "rect": [257.8, 421.93, 295.49, 438.94],
+      "baseline": 433.7,
+      "value": "{accident.occupants_count|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 7
+    },
+    {
+      "id": "vehicle.seating_capacity",
+      "page": 2,
+      "kind": "text",
+      "label": "Total permitted seating capacity as per R.C.",
+      "rect": [529.08, 421.93, 566.49, 438.94],
+      "baseline": 433.7,
+      "value": "{vehicle.seating_capacity|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 7
+    },
+    {
+      "id": "vehicle.use",
+      "page": 2,
+      "kind": "text",
+      "label": "Whether vehicle was used for - Hire / Own use",
+      "rect": [263.19, 445.75, 300.88, 463.03],
+      "baseline": 457.65,
+      "value": "{vehicle.use|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 7
+    },
+    {
+      "id": "vehicle.trailers_attached#yes",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Whether the vehicle attached with Trailers - YES",
+      "rect": [238.91, 472.6, 257.97, 485.55],
+      "label_rect": [240.61, 473.45, 256.27, 484.7],
+      "when": {
+        "path": "vehicle.trailers_attached",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "vehicle.trailers_attached#no",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Whether the vehicle attached with Trailers - NO",
+      "rect": [262.57, 472.6, 278.24, 485.55],
+      "label_rect": [264.27, 473.45, 276.54, 484.7],
+      "when": {
+        "path": "vehicle.trailers_attached",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "vehicle.trailer_numbers",
+      "page": 2,
+      "kind": "text",
+      "label": "Trailers - specify No.(s)",
+      "rect": [381.4, 470.68, 418.81, 487.69],
+      "baseline": 482.45,
+      "value": "{vehicle.trailer_numbers|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 7
+    },
+    {
+      "id": "p3.policy_number",
+      "page": 2,
+      "kind": "text",
+      "label": "Policy No. (page 3)",
+      "rect": [120.89, 489.4, 258.36, 506.4],
+      "baseline": 501.16,
+      "value": "{policy.number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 27
+    },
+    {
+      "id": "p3.policy_period",
+      "page": 2,
+      "kind": "text",
+      "label": "Period of Insurance (page 3)",
+      "rect": [429.3, 489.12, 567.06, 506.12],
+      "baseline": 500.88,
+      "value": "{policy.period_from|date_dmy} TO {policy.period_to|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 27
+    },
+    {
+      "id": "third_party.injured_count",
+      "page": 2,
+      "kind": "text",
+      "label": "No. of Injured Persons",
+      "rect": [288.14, 537.02, 365.24, 560.54],
+      "baseline": 552.04,
+      "value": "{third_party.injured_count|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "third_party.death_count",
+      "page": 2,
+      "kind": "text",
+      "label": "No. of Death Persons",
+      "rect": [489.96, 537.02, 567.06, 560.54],
+      "baseline": 552.04,
+      "value": "{third_party.death_count|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "third_party.workman_injured#yes",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Whether any of your Workman sustained injury/death - YES",
+      "rect": [198.98, 564.57, 218.95, 577.52],
+      "label_rect": [200.68, 565.42, 217.25, 576.67],
+      "when": {
+        "path": "third_party.workman_injured",
+        "op": "true"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "third_party.workman_injured#no",
+      "page": 2,
+      "kind": "checkbox",
+      "label": "Whether any of your Workman sustained injury/death - NO",
+      "rect": [223.57, 564.57, 239.78, 577.52],
+      "label_rect": [225.27, 565.42, 238.08, 576.67],
+      "when": {
+        "path": "third_party.workman_injured",
+        "op": "false"
+      },
+      "mark": "tick"
+    },
+    {
+      "id": "third_party.workman_injured_count",
+      "page": 2,
+      "kind": "text",
+      "label": "Workman - Injured",
+      "rect": [288.14, 562.53, 365.24, 586.06],
+      "baseline": 577.55,
+      "value": "{third_party.workman_injured_count|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "third_party.workman_death_count",
+      "page": 2,
+      "kind": "text",
+      "label": "Workman - Death",
+      "rect": [489.96, 562.53, 567.06, 586.06],
+      "baseline": 577.55,
+      "value": "{third_party.workman_death_count|int}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "third_party.workman_wage",
+      "page": 2,
+      "kind": "text",
+      "label": "Wage paid to the concerned workman",
+      "rect": [288.14, 588.05, 365.24, 608.73],
+      "baseline": 601.65,
+      "value": "{third_party.workman_wage|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "third_party.tppd_nature",
+      "page": 2,
+      "kind": "multiline",
+      "label": "Nature of damage to TPPD",
+      "rect": [288.7, 616.1, 365.8, 638.2],
+      "value": "{third_party.tppd_nature|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "line_height": 1.2,
+      "align": "center"
+    },
+    {
+      "id": "third_party.tppd_cost",
+      "page": 2,
+      "kind": "text",
+      "label": "Approximate Cost of TPPD damage (Rs)",
+      "rect": [504.14, 603.63, 567.06, 625.74],
+      "baseline": 617.94,
+      "value": "{third_party.tppd_cost|inr}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 12
+    },
+    {
+      "id": "declaration.date",
+      "page": 2,
+      "kind": "text",
+      "label": "Declaration - Date",
+      "rect": [81.35, 720.89, 255.11, 735.06],
+      "baseline": 732.8,
+      "value": "{declaration.date|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 35
+    },
+    {
+      "id": "declaration.signature",
+      "page": 2,
+      "kind": "image",
+      "label": "Signature of the Insured",
+      "rect": [396.84, 709.22, 564.08, 725.09],
+      "value": "{signatures.insured_image}",
+      "image_height_mm": 5.5,
+      "fit": "contain",
+      "align": "left"
+    },
+    {
+      "id": "voucher.claim_number",
+      "page": 3,
+      "kind": "text",
+      "label": "Claim No.",
+      "rect": [164.68, 207.82, 289.97, 221.99],
+      "baseline": 219.72,
+      "value": "{office_use.claim_number|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 25
+    },
+    {
+      "id": "voucher.insured_name",
+      "page": 3,
+      "kind": "text",
+      "label": "Name of the insured",
+      "rect": [216.56, 233.04, 291.39, 247.21],
+      "baseline": 244.94,
+      "value": "{insured.name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "voucher.repairer_name",
+      "page": 3,
+      "kind": "text",
+      "label": "Name of the Repairer",
+      "rect": [223.37, 257.99, 425.19, 272.16],
+      "baseline": 269.89,
+      "value": "{repair_voucher.repairer_name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 40
+    },
+    {
+      "id": "voucher.amount",
+      "page": 3,
+      "kind": "text",
+      "label": "Received ... a sum of (Rs)",
+      "rect": [148.82, 296.26, 234.41, 310.43],
+      "baseline": 308.17,
+      "value": "{repair_voucher.amount|inr}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 17
+    },
+    {
+      "id": "voucher.vehicle_number",
+      "page": 3,
+      "kind": "text",
+      "label": "Regn. No.",
+      "rect": [162.98, 308.73, 255.95, 322.9],
+      "baseline": 320.64,
+      "value": "{vehicle.registration_number|vehicle_reg}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 18
+    },
+    {
+      "id": "voucher.satisfaction_date",
+      "page": 3,
+      "kind": "text",
+      "label": "satisfaction voucher given by the insured as above on",
+      "rect": [155.05, 321.48, 224.5, 335.65],
+      "baseline": 333.39,
+      "value": "{repair_voucher.satisfaction_date|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 14
+    },
+    {
+      "id": "voucher.policy_number",
+      "page": 3,
+      "kind": "text",
+      "label": "below under the Policy No.",
+      "rect": [253.7, 371.66, 371.89, 385.83],
+      "baseline": 383.56,
+      "value": "{policy.number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 23
+    },
+    {
+      "id": "voucher.accident_date",
+      "page": 3,
+      "kind": "text",
+      "label": "accident which occurred on or about the",
+      "rect": [115.08, 397.45, 189.34, 411.63],
+      "baseline": 409.36,
+      "value": "{accident.date|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 15
+    },
+    {
+      "id": "voucher.total_liability",
+      "page": 3,
+      "kind": "text",
+      "label": "Total Amount of Insurer's Liability",
+      "rect": [288.56, 422.4, 362.54, 436.57],
+      "baseline": 434.31,
+      "value": "{repair_voucher.total_liability|inr}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 14
+    },
+    {
+      "id": "voucher.repairer_signature",
+      "page": 3,
+      "kind": "image",
+      "label": "Signature of The Repairer",
+      "rect": [377, 476.21, 504.56, 497.47],
+      "value": "{signatures.repairer_image}",
+      "filled_by": "repairer",
+      "image_height_mm": 7,
+      "fit": "contain",
+      "align": "left"
+    },
+    {
+      "id": "voucher.place",
+      "page": 3,
+      "kind": "text",
+      "label": "Place",
+      "rect": [142.86, 509.99, 340.15, 524.16],
+      "baseline": 521.89,
+      "value": "{repair_voucher.place|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 39
+    },
+    {
+      "id": "voucher.date",
+      "page": 3,
+      "kind": "text",
+      "label": "Date",
+      "rect": [115.93, 538.05, 510.8, 552.23],
+      "baseline": 549.96,
+      "value": "{repair_voucher.date|date_dmy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 79
+    },
+    {
+      "id": "bank.name",
+      "page": 3,
+      "kind": "text",
+      "label": "Bank Name",
+      "rect": [173.2, 561.87, 425.18, 576.04],
+      "baseline": 573.77,
+      "value": "{bank.name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 50
+    },
+    {
+      "id": "bank.branch",
+      "page": 3,
+      "kind": "text",
+      "label": "Branch Name",
+      "rect": [183.12, 587.09, 425.19, 601.26],
+      "baseline": 598.99,
+      "value": "{bank.branch|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 48
+    },
+    {
+      "id": "bank.account_number",
+      "page": 3,
+      "kind": "text",
+      "label": "Account No.",
+      "rect": [172.91, 612.32, 425.19, 626.49],
+      "baseline": 624.22,
+      "value": "{bank.account_number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 50
+    },
+    {
+      "id": "bank.ifsc",
+      "page": 3,
+      "kind": "text",
+      "label": "IFSC No.",
+      "rect": [158.73, 638.11, 425.18, 652.28],
+      "baseline": 650.01,
+      "value": "{bank.ifsc|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 53
+    },
+    {
+      "id": "ac10.claim_number",
+      "page": 4,
+      "kind": "text",
+      "label": "Claim No.",
+      "rect": [219.68, 135.25, 396.84, 149.42],
+      "baseline": 147.15,
+      "value": "{office_use.claim_number|upper}",
+      "filled_by": "insurer",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 35
+    },
+    {
+      "id": "ac10.received_from",
+      "page": 4,
+      "kind": "text",
+      "label": "I / We hereby acknowledge having received from",
+      "rect": [484.72, 238.71, 765.34, 252.88],
+      "baseline": 250.62,
+      "value": "{repair_voucher.repairer_name|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 56
+    },
+    {
+      "id": "ac10.vehicle_model",
+      "page": 4,
+      "kind": "text",
+      "label": "My / our ... Motor Car",
+      "rect": [378.42, 257.42, 510.22, 271.6],
+      "baseline": 269.33,
+      "value": "{vehicle.model|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 26
+    },
+    {
+      "id": "ac10.vehicle_number",
+      "page": 4,
+      "kind": "text",
+      "label": "Motor Car / Vehicle / Cycles No.",
+      "rect": [677.47, 257.42, 736.99, 271.6],
+      "baseline": 269.33,
+      "value": "{vehicle.registration_number|vehicle_reg}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 12
+    },
+    {
+      "id": "ac10.amount",
+      "page": 4,
+      "kind": "text",
+      "label": "payment of Rs.",
+      "rect": [588.19, 281.24, 755.43, 295.41],
+      "baseline": 293.14,
+      "value": "{satisfaction_voucher.amount|inr}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 33
+    },
+    {
+      "id": "ac10.policy_number",
+      "page": 4,
+      "kind": "text",
+      "label": "under policy No.",
+      "rect": [345.82, 314.11, 558.41, 328.28],
+      "baseline": 326.01,
+      "value": "{policy.number|upper_compact}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 42
+    },
+    {
+      "id": "ac10.accident_day",
+      "page": 4,
+      "kind": "text",
+      "label": "accident ... on or about the ... day",
+      "rect": [582.23, 328.57, 701.57, 342.74],
+      "baseline": 340.47,
+      "value": "{accident.date|day_ordinal}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 24
+    },
+    {
+      "id": "ac10.year_prefix_mask",
+      "page": 4,
+      "kind": "mask",
+      "label": "200 (pre-printed year stub)",
+      "rect": [739.84, 329.43, 762.39, 346.88],
+      "when": {
+        "path": "accident.date",
+        "op": "not_null"
+      },
+      "note": "White-out the pre-printed \"200\" year stub; month and full year are written by ac10.accident_month_year.",
+      "fill": "#FFFFFF"
+    },
+    {
+      "id": "ac10.accident_month_year",
+      "page": 4,
+      "kind": "text",
+      "label": "accident ... day of (month year)",
+      "rect": [738.14, 331.36, 823.17, 346.09],
+      "baseline": 341.98,
+      "value": "{accident.date|month_year}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 17
+    },
+    {
+      "id": "ac10.place",
+      "page": 4,
+      "kind": "text",
+      "label": "Place",
+      "rect": [211.46, 360.6, 326.82, 374.77],
+      "baseline": 372.5,
+      "value": "{declaration.place|upper}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 23
+    },
+    {
+      "id": "ac10.dated_day",
+      "page": 4,
+      "kind": "text",
+      "label": "Dated this ... day",
+      "rect": [214.01, 393.77, 333.06, 407.95],
+      "baseline": 405.68,
+      "value": "{satisfaction_voucher.date|day_ordinal}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 24
+    },
+    {
+      "id": "ac10.dated_month",
+      "page": 4,
+      "kind": "text",
+      "label": "Dated this ... day of (month)",
+      "rect": [370.19, 393.77, 435.11, 407.95],
+      "baseline": 405.68,
+      "value": "{satisfaction_voucher.date|month_name}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 13
+    },
+    {
+      "id": "ac10.dated_yy",
+      "page": 4,
+      "kind": "text",
+      "label": "Dated ... 20 (year)",
+      "rect": [447.59, 395.14, 470.26, 409.88],
+      "baseline": 405.77,
+      "value": "{satisfaction_voucher.date|year_yy}",
+      "font_size": 9,
+      "min_font_size": 6,
+      "align": "center",
+      "max_chars": 4
+    },
+    {
+      "id": "ac10.insured_signature",
+      "page": 4,
+      "kind": "image",
+      "label": "Signature of the Insured",
+      "rect": [544.24, 372.75, 719.99, 394.29],
+      "value": "{signatures.insured_image}",
+      "image_height_mm": 7,
+      "fit": "contain",
+      "align": "left"
+    }
+  ],
+  "build_errors": []
+}

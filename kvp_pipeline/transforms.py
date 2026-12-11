@@ -136,7 +136,71 @@ def purpose_from_vehicle_class(facts, rule):
     return {"value": "Private use", "notes": [f"suggested from vehicle class '{f['value']}'"], "review": True}
 
 
+def pick_key(facts, rule):
+    """One key of a structured fact, e.g. rule key='ifsc' of claim.bank_details."""
+    name, f = _first(facts, rule)
+    if not f:
+        return {"value": None, "notes": [f"{rule['facts'][0]} not set"], "review": False}
+    v = (f["value"] or {}).get(rule["key"]) if isinstance(f["value"], dict) else None
+    return {"value": v, "notes": [f"{rule['key']} from {name}"], "review": False}
+
+
+def join_facts(facts, rule):
+    """Present values of all listed facts joined with rule['sep'] (default ', ')."""
+    parts = [str(f["value"]) for n in rule["facts"] if (f := _fact(facts, n)) is not None and f["value"] not in (None, "")]
+    if not parts:
+        return {"value": None, "notes": ["none of the facts is set"], "review": False}
+    return {"value": rule.get("sep", ", ").join(parts), "notes": [f"joined from {', '.join(rule['facts'])}"], "review": False}
+
+
+def age_at_accident(facts, rule):
+    """Age in whole years on the accident date (selector claim.accident_date; today if absent) from a date of birth."""
+    import datetime as dt
+    name, f = _first(facts, rule)
+    if not f:
+        return {"value": None, "notes": ["no date of birth"], "review": False}
+    dob = dt.date.fromisoformat(str(f["value"])[:10])
+    acc = (facts.get("claim.accident_date") or {}).get("value")
+    on = dt.date.fromisoformat(str(acc)[:10]) if acc else dt.date.today()
+    age = on.year - dob.year - ((on.month, on.day) < (dob.month, dob.day))
+    return {"value": age, "notes": [f"from {name} {dob.isoformat()} on {'accident date' if acc else 'today'} {on.isoformat()}"],
+            "review": f.get("needs_review", False)}
+
+
+_DATE_TOKEN = re.compile(r"\b\d{1,2}[-/.]\d{1,2}[-/.]\d{2,4}\b")
+
+
+def vehicle_classes_list(facts, rule):
+    """'LMV-TR 13-08-2018; MCWG 05-02-2015; LMV 05-02-2015' -> 'LMV-TR, MCWG, LMV' (dates dropped, order kept)."""
+    name = rule["facts"][0]
+    f = facts.get(name) or {}
+    if f.get("status") not in ("present", "derived", "illegible") or not f.get("value"):
+        return {"value": None, "notes": ["no vehicle classes on the licence"], "review": False}
+    out = []
+    for part in re.split(r"[;,\n]+", _DATE_TOKEN.sub(" ", str(f["value"]))):
+        p = re.sub(r"\s+", " ", part).strip(" -:")
+        if p and p.upper() not in (x.upper() for x in out):
+            out.append(p)
+    return {"value": ", ".join(out) or None, "notes": [f"from {name}; validity dates removed"],
+            "review": f.get("needs_review", False) or f.get("status") == "illegible"}
+
+
+def hire_or_own_use(facts, rule):
+    transport = (facts.get("vehicle.is_transport") or {}).get("value")
+    if transport is None:
+        return {"value": None, "notes": ["vehicle class unknown"], "review": False}
+    cls = (_fact(facts, "vehicle.class") or {}).get("value")
+    return {"value": "hire" if transport else "own use",
+            "notes": [f"suggested from vehicle class '{cls}'" + (" and permit" if transport else "") +
+                      "; use AT THE TIME of the accident must be confirmed"], "review": True}
+
+
 TRANSFORMS = {
+    "pick_key": pick_key,
+    "join_facts": join_facts,
+    "age_at_accident": age_at_accident,
+    "vehicle_classes_list": vehicle_classes_list,
+    "hire_or_own_use": hire_or_own_use,
     "copy": copy,
     "address_without_pincode": address_without_pincode,
     "address_with_state": address_with_state,

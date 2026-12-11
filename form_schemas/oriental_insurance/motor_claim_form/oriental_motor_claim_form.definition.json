@@ -13,7 +13,7 @@
   },
   "template": {
     "path": "document_templates/oriental_motor_claim_form_print.pdf",
-    "sha256": "2c89eca8b217ffb8ef699a66943905f000af4d4fb9a0a3fd05cc9dc3cb3a2978",
+    "sha256": "5929f3a57453e975a76b1e9d65e67f069c12e679b0f34cac84441917e65edc87",
     "page_count": 4,
     "source": "source/template.html"
   },
@@ -1424,6 +1424,7 @@
       "rect": [471.21, 466.38, 560.3, 480.56],
       "baseline": 478.29,
       "value": "{accident.place|upper}",
+      "shorten_to": "before_comma",
       "font_size": 9,
       "min_font_size": 6,
       "align": "left",

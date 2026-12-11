@@ -76,6 +76,21 @@
             "display": "Oriental Insurance",
             "file_short": "Oriental",
             "form_id": "oriental_insurance.motor_claim_form"
+          },
+          {
+            "id": "new_india",
+            "display": "New India Assurance",
+            "file_short": "NewIndia",
+            "form_id": "new_india_assurance.motor_claim_form",
+            "office": {
+              "name": "The New India Assurance Co. Ltd.",
+              "lines": [
+                "D.O. 713000",
+                "No. 91/106, Big Street, 1st Floor",
+                "Tiruvannamalai - 606 601"
+              ],
+              "ref": "printed on page 4 of the New India claim packet (document_templates/new_india_2026.pdf)"
+            }
           }
         ],
         "ref": "S2; insurers per branch + file_code from user workflow (2026-11-18)"
@@ -145,15 +160,41 @@
       },
       {
         "id": "accident_type",
-        "ask": "Accident type? (Stone hit / Tree branch moving / Tree branch parked)",
+        "ask": "Accident type? (Stone hit / Tree branch moving / Tree branch parked / Other - type it)",
         "type": "enum",
         "values": [
           "stone_hit",
           "tree_branch_moving",
-          "tree_branch_parked"
+          "tree_branch_parked",
+          "other"
         ],
         "required": true,
-        "ref": "S3 STEP 1"
+        "ref": "S3 STEP 1; 'other' (typed by the user) added by user request (2026-12-11)"
+      },
+      {
+        "id": "accident_description",
+        "ask": "Describe the accident (printed as the narration)",
+        "type": "text",
+        "required": false,
+        "required_if": {
+          "accident_type": "other"
+        },
+        "max_length": 300,
+        "ref": "user request (2026-12-11): manual accident type"
+      },
+      {
+        "id": "vehicle_state",
+        "ask": "Was the vehicle moving or parked?",
+        "type": "enum",
+        "values": [
+          "moving",
+          "parked"
+        ],
+        "required": false,
+        "required_if": {
+          "accident_type": "other"
+        },
+        "ref": "user request (2026-12-11): manual accident type; decides occupants (moving 1 / parked 0, S3)"
       },
       {
         "id": "estimate_amount",
@@ -180,6 +221,12 @@
       "description": "A tree branch fell onto the front windshields while the vehicle was parked, causing damage.",
       "ref": "S4",
       "note": "'windshields' plural is verbatim from the instruction file"
+    },
+    "other": {
+      "manual": true,
+      "vehicle_state": "from intake.vehicle_state",
+      "description": "from intake.accident_description (typed by the user, printed as given)",
+      "ref": "user request (2026-12-11): manual option alongside the S4 accident types"
     }
   },
   "derivations": [
@@ -241,6 +288,13 @@
       "from": "intake.insurer",
       "via": "entities.branches.<branch>.insurers[<insurer>].form_id",
       "ref": "user workflow (2026-11-18): the insurer chosen for the branch selects the claim form"
+    },
+    {
+      "id": "insurer_office_from_insurer",
+      "sets": "claim.insurer_office",
+      "from": "intake.insurer",
+      "via": "entities.branches.<branch>.insurers[<insurer>].office",
+      "ref": "user request (2026-12-11): New India for Tiruvannamalai; the claim letter is addressed to the insurer office serving the branch"
     },
     {
       "id": "declaration_date_today",

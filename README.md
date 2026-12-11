@@ -57,7 +57,8 @@ One deployment serves one client; select the client with `CLIENT_ONTOLOGY`.
 
 ## Adding things
 
-**A new insurer form for an existing client**
+**A new insurer form for an existing client** — full step-by-step playbook:
+**[docs/ADDING_AN_INSURER_FORM.md](docs/ADDING_AN_INSURER_FORM.md)**. In short:
 1. Recreate the blank form as a vector template (`form_schemas/<insurer>/<form>/source/template.html`) and mark each
    fillable spot; run its `build.ps1` to produce the template PDF and the `*.definition.json` (positions are measured,
    not typed).

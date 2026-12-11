@@ -73,9 +73,30 @@ def _validate_fieldwise(model_cls, data: dict):
 
 
 # ------------------------------------------------------------------ ontology rules
+def _schema_yes_no(schema: dict | None) -> set[str]:
+    """Paths of data_schema fields marked "x-yes-no": true (Yes/No answered by writing in a box)."""
+    if not schema:
+        return set()
+    defs, out = schema.get("$defs", {}), set()
+
+    def walk(node, path):
+        if "$ref" in node:
+            node = defs.get(node["$ref"].split("/")[-1], {})
+        for sub in node.get("anyOf", []) + node.get("allOf", []):
+            walk(sub, path)
+        if node.get("x-yes-no"):
+            out.add(path)
+        for k, v in (node.get("properties") or {}).items():
+            walk(v, f"{path}.{k}" if path else k)
+    walk(schema, "")
+    return out
+
+
 def _yes_no_fields(definition: dict) -> list[str]:
+    """Yes/No fields: '<field>#yes' / '<field>#no' anchor pairs, plus data_schema fields marked x-yes-no."""
     ids = {a["id"] for a in definition["anchors"]}
-    return sorted({i[:-4] for i in ids if i.endswith("#yes") and i[:-4] + "#no" in ids})
+    pairs = {i[:-4] for i in ids if i.endswith("#yes") and i[:-4] + "#no" in ids}
+    return sorted(pairs | _schema_yes_no(definition.get("data_schema")))
 
 
 def _apply_ontology_rules(ontology: dict, definition: dict, data: dict, entries: dict) -> list[dict]:
@@ -127,8 +148,13 @@ def _apply_ontology_rules(ontology: dict, definition: dict, data: dict, entries:
 
 
 # ------------------------------------------------------------------ format Y with render policy
+def _font_size(a: dict, policy: dict) -> float:
+    """Ontology font size; an anchor's size_class (e.g. workshop_address) picks render_policy.font_size_by_field."""
+    return (policy.get("font_size_by_field") or {}).get(a.get("size_class"), policy.get("font_size", 9))
+
+
 def _render_anchor(a: dict, form_data: dict, policy: dict, page_size: dict) -> dict:
-    size, min_size = policy.get("font_size", 9), policy.get("min_font_size", 6)
+    size, min_size = _font_size(a, policy), policy.get("min_font_size", 6)
     align = policy.get("text_align", "center")
     item = {"anchor": a["id"], "page": a["page"], "kind": a["kind"], "label": a.get("label")}
     m = policy.get("printer_safe_margin_mm", 0) * 72 / 25.4
@@ -166,7 +192,14 @@ def _render_anchor(a: dict, form_data: dict, policy: dict, page_size: dict) -> d
         else:
             item["render"] = {"mode": "one_char_per_cell", "fits": False, "note": "more characters than boxes"}
     elif a["kind"] == "text":
-        item["render"] = {"mode": "single_line", "align": align, **fr.fit_line(val, w, size, min_size)}
+        fit = fr.fit_line(val, w, size, min_size)
+        if not fit["fits"] and a.get("shorten_to") == "before_comma" and "," in val:
+            # small spot (e.g. a 29 mm Place box): print the first part only; long spots keep the full value
+            short = val.split(",")[0].strip()
+            item["format_y"], item["shortened_from"] = short, val
+            fit = fr.fit_line(short, w, size, min_size)
+            item["note"] = "too long for this spot: printed the part before the first comma"
+        item["render"] = {"mode": "single_line", "align": align, **fit}
     elif a["kind"] == "multiline":
         item["render"] = {"mode": "wrapped", "align": align, **fr.fit_block(val, w, h, size, min_size)}
     elif a["kind"] == "image":
@@ -174,9 +207,43 @@ def _render_anchor(a: dict, form_data: dict, policy: dict, page_size: dict) -> d
     return item
 
 
+def _wrap_lines(text: str, widths: list[float], size: float) -> tuple[list[str], str]:
+    """Greedy word wrap over printed lines of the given widths (pt) at a font size; returns (lines, overflow_text)."""
+    words, lines, li = text.split(), [""] * len(widths), 0
+    for i, w in enumerate(words):
+        while li < len(widths):
+            cand = f"{lines[li]} {w}".strip()
+            if fr.text_width(cand, size) <= widths[li]:
+                lines[li] = cand
+                break
+            if not lines[li]:          # a single word wider than the line: put it there anyway (flagged below)
+                lines[li] = w
+                break
+            li += 1
+        else:
+            return lines, " ".join(words[i:])
+    return lines, ""
+
+
 def _render_flow(group: list, form_data: dict, policy: dict) -> dict:
-    size = policy.get("font_size", 9)
+    size = _font_size(group[0], policy)
     val = fr.anchor_value(group[0], form_data)
+    if group[0]["kind"] == "text":     # one value over several printed lines (e.g. address lines)
+        widths = [g["rect"][2] - g["rect"][0] for g in group]
+        s, min_size = size, policy.get("min_font_size", 6)
+        while True:
+            lines, overflow = _wrap_lines(val or "", widths, s)
+            fits = not overflow and all(fr.text_width(l, s) <= w for l, w in zip(lines, widths))
+            if fits or s <= min_size:
+                break
+            s = round(s - 0.25, 2)
+        item = {"anchor": [g["id"] for g in group], "page": group[0]["page"], "kind": "text_flow",
+                "label": group[0].get("label"), "format_y": lines if val else None,
+                "render": {"mode": "wrapped_lines", "font_size": s, "align": policy.get("text_align", "center"),
+                           "fits": fits if val else True}}
+        if overflow:
+            item["render"]["overflow_text"] = overflow
+        return item
     lines, overflow = fr.wrap_words(val or "", [g["max_chars"] for g in group])
     item = {"anchor": [g["id"] for g in group], "page": group[0]["page"], "kind": "comb_flow",
             "label": group[0].get("label"), "format_y": lines,

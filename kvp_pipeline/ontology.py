@@ -63,7 +63,8 @@ _ALIASES = {
     "claim_mode": {"cashless": "cashless", "non_cashless": "non_cashless", "noncashless": "non_cashless",
                    "reimbursement": "non_cashless"},
     "accident_type": {"stone_hit": "stone_hit", "stone": "stone_hit",
-                      "tree_branch_moving": "tree_branch_moving", "tree_branch_parked": "tree_branch_parked"},
+                      "tree_branch_moving": "tree_branch_moving", "tree_branch_parked": "tree_branch_parked",
+                      "other": "other", "manual": "other"},
 }
 
 
@@ -91,8 +92,13 @@ def parse_intake(ont: dict, raw: dict | None) -> dict:
     answers, errors, ask = {}, [], []
     for q in ont["intake"]["questions"]:
         qid, val = q["id"], raw.get(q["id"])
+        cond = q.get("required_if") or {}
+        required = q["required"] or (bool(cond) and all(
+            (answers.get(k) or {}).get("value") == v for k, v in cond.items()))
+        if cond and not required:
+            continue                       # only asked / used when its condition holds (e.g. accident_type == other)
         if val in (None, ""):
-            if q["required"]:
+            if required:
                 ask.append({"id": qid, "ask": q["ask"], "ref": q["ref"]})
             continue
         parsed, err = None, None
@@ -118,9 +124,11 @@ def parse_intake(ont: dict, raw: dict | None) -> dict:
             parsed, err = (n["canonical"], None) if n["valid"] else (None, f"not an amount: {val!r}")
         else:
             parsed = re.sub(r"\s+", " ", str(val)).strip()
+            if q.get("max_length") and len(parsed) > q["max_length"]:
+                parsed, err = None, f"longer than {q['max_length']} characters"
         if err:
             errors.append({"id": qid, "error": err})
-            if q["required"]:
+            if required:
                 ask.append({"id": qid, "ask": q["ask"], "ref": q["ref"], "because": err})
         else:
             answers[qid] = {"value": parsed, "as_given": val}
@@ -147,9 +155,15 @@ def derive(ont: dict, intake: dict, today: dt.date | None = None) -> tuple[dict,
             continue
         v = a[src]
         if d["id"] == "narration_from_accident_type":
-            put(d["sets"], ont["accident_types"][v]["description"], d)
+            if ont["accident_types"][v].get("manual"):       # typed by the user: printed as given
+                if a.get("accident_description"):
+                    put(d["sets"], a["accident_description"], d, by="intake", note="accident described by the user")
+            else:
+                put(d["sets"], ont["accident_types"][v]["description"], d)
         elif d["id"] == "occupants_from_vehicle_state":
-            put(d["sets"], d["map"][ont["accident_types"][v]["vehicle_state"]], d)
+            state = a.get("vehicle_state") if ont["accident_types"][v].get("manual") else ont["accident_types"][v]["vehicle_state"]
+            if state in d["map"]:
+                put(d["sets"], d["map"][state], d)
         elif d["id"] == "bank_details_if_cashless":
             if v == "cashless":
                 put(d["sets"], ont["entities"]["bank_for_cashless"], d)
@@ -165,6 +179,10 @@ def derive(ont: dict, intake: dict, today: dt.date | None = None) -> tuple[dict,
             put("claim.workshop_phone", branch["phone"], d)
         elif d["id"] == "form_from_insurer":
             continue
+        elif d["id"] == "insurer_office_from_insurer":
+            ins = _insurer(ont, a.get("branch"), v)
+            if ins and ins.get("office"):
+                put(d["sets"], {k: ins["office"][k] for k in ("name", "lines") if k in ins["office"]}, d)
         elif "from" in d and d["from"].startswith("intake."):
             put(d["sets"], v, d, by="intake")
 
